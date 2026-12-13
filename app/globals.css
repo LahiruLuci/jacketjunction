@@ -45,4 +45,4 @@ body {
   .hero-headline, .hero-copy, .hero-jacket, .hero-progress { animation: none; }
 }
 
-html, body { max-width: 100%; overflow-x: hidden; }
+html, body { max-width: 100%; overflow-x: clip; }
