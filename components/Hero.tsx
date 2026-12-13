@@ -108,7 +108,7 @@ export default function Hero() {
         </a>
       </header>
 
-      <div className="relative mx-auto flex min-h-0 max-w-7xl flex-col items-center justify-center px-5 pb-10 pt-2 text-center sm:px-8">
+      <div className="relative mx-auto flex min-h-0 max-w-7xl flex-col items-center justify-center px-5 pb-6 pt-1 text-center sm:px-8">
         <div className="relative z-0">
           <p className="mb-3 text-xs font-black uppercase tracking-[0.35em] text-[#c6a15b]">
             Premium Rider Jackets · Sri Lanka
@@ -117,14 +117,14 @@ export default function Hero() {
           {/* Editorial layering: giant headline behind, jacket cutout centred over it. */}
           <h1
             key={slide.id}
-            className="hero-headline font-[family-name:var(--font-archivo)] text-[clamp(2.8rem,7.5vw,6.5rem)] font-black uppercase leading-[0.88] tracking-tight"
+            className="hero-headline font-[family-name:var(--font-archivo)] text-[clamp(2.1rem,5.2vw,4.6rem)] font-black uppercase leading-[0.88] tracking-tight"
           >
             <span className="block">{slide.line1}</span>
             <span className="block">{slide.line2}</span>
             <span className="hero-last-word block">{slide.line3}</span>
           </h1>
 
-          <div className="pointer-events-none relative z-10 mx-auto -mt-[clamp(2.5rem,6vw,4.5rem)] aspect-[0.92] w-full max-w-[640px]">
+          <div className="pointer-events-none relative z-10 mx-auto -mt-[clamp(1.2rem,3vw,2.2rem)] aspect-[0.92] w-[min(94vw,calc(50svh*0.92),600px)]">
           {slides.map((item, itemIndex) => (
             <Image
               key={item.id}
@@ -142,7 +142,7 @@ export default function Hero() {
           ))}
         </div>
 
-          <div key={`${slide.id}-copy`} className="hero-copy relative z-20 mx-auto -mt-8 max-w-md">
+          <div key={`${slide.id}-copy`} className="hero-copy relative z-20 mx-auto -mt-4 max-w-md">
             <p className="text-lg font-bold">{slide.colour}</p>
             <p className="mt-1 text-white/70">{slide.description}</p>
             <p className="mt-4 text-sm uppercase tracking-[0.2em] text-white/60">
@@ -150,7 +150,7 @@ export default function Hero() {
             </p>
           </div>
 
-          <div className="relative z-20 mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="relative z-20 mt-4 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#shop"
               className="rounded-full bg-[#c6a15b] px-7 py-3.5 font-black text-black transition hover:bg-[#d8b878]"
@@ -165,7 +165,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="relative z-20 mt-7 flex items-center justify-center gap-3" id="colours">
+          <div className="relative z-20 mt-4 flex items-center justify-center gap-3" id="colours">
             {slides.map((item, itemIndex) => (
               <button
                 key={item.id}
@@ -183,7 +183,7 @@ export default function Hero() {
             <span className="ml-2 text-sm text-white/60">{index + 1} / {slides.length}</span>
           </div>
 
-          <div className="relative z-20 mx-auto mt-5 flex w-full max-w-xs gap-2" aria-hidden>
+          <div className="relative z-20 mx-auto mt-3 flex w-full max-w-xs gap-2" aria-hidden>
             {slides.map((item, itemIndex) => (
               <span key={item.id} className="h-1 flex-1 overflow-hidden rounded bg-white/15">
                 {itemIndex === index && (
