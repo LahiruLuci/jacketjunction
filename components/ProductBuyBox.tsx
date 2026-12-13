@@ -32,8 +32,8 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
     setImageIndex((current) => (current + direction + product.images.length) % product.images.length);
 
   return (
-    <section className="bg-[#f6f3ec] text-[#111111]">
-      <header className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-[1500px] items-center justify-between bg-[#0b0b0c]/90 px-4 py-3 text-[#f6f3ec] backdrop-blur-md sm:px-8 sm:py-4">
+    <section className="w-full overflow-x-hidden bg-[#f6f3ec] text-[#111111]">
+      <header className="fixed inset-x-0 top-0 z-50 flex w-full items-center justify-between bg-[#0b0b0c]/90 px-4 py-3 text-[#f6f3ec] backdrop-blur-md sm:px-8 sm:py-4">
         <Link href="/" aria-label="Jacket Junction home" className="leading-none">
           <span className="font-[family-name:var(--font-archivo)] text-base font-black uppercase tracking-tight sm:text-2xl">Jacket<span className="text-[#c6a15b]">Junction</span></span>
           <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.45em] text-white/70">Sri Lanka</span>
@@ -47,10 +47,10 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
         <button type="button" onClick={() => setCartOpen(true)} className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">Cart · {quantity}</button>
       </header>
 
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-24 sm:px-8 lg:pb-16">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-28 pt-24 sm:px-8 lg:pb-16">
         <Link href="/#shop" className="text-sm font-bold text-black/60 transition hover:text-black">← Back to shop</Link>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mt-6 grid min-w-0 gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <div
               className="relative aspect-square cursor-grab touch-pan-y select-none overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5 active:cursor-grabbing"
@@ -81,14 +81,14 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
                 {product.images[imageIndex]?.label} · {imageIndex + 1}/{product.images.length}
               </span>
             </div>
-            <div className="mt-4 flex gap-3">
+            <div className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-1 sm:gap-3">
               {product.images.map((image, index) => (
                 <button
                   key={image.url}
                   type="button"
                   onClick={() => setImageIndex(index)}
                   aria-label={`Show ${image.label} view`}
-                  className={`relative h-20 w-20 overflow-hidden rounded-2xl bg-white ring-2 transition ${index === imageIndex ? "ring-[#c6a15b]" : "ring-black/10 hover:ring-black/30"}`}
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden sm:h-20 sm:w-20 rounded-2xl bg-white ring-2 transition ${index === imageIndex ? "ring-[#c6a15b]" : "ring-black/10 hover:ring-black/30"}`}
                 >
                   <Image src={image.url} alt="" fill sizes="80px" className="object-contain" />
                 </button>
@@ -179,10 +179,10 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
-        <div className="flex items-center gap-3">
-          <p className="font-[family-name:var(--font-archivo)] text-lg font-black">Rs. {product.priceLkr.toLocaleString("en-LK")}</p>
-          <button type="button" onClick={() => setCartOpen(true)} className="flex-1 rounded-full bg-black py-3.5 font-black uppercase text-white">
+      <div className="fixed inset-x-0 bottom-0 z-40 w-full border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <p className="shrink-0 whitespace-nowrap font-[family-name:var(--font-archivo)] text-base font-black sm:text-lg">Rs. {product.priceLkr.toLocaleString("en-LK")}</p>
+          <button type="button" onClick={() => setCartOpen(true)} className="min-w-0 flex-1 whitespace-nowrap rounded-full bg-black px-3 py-3.5 text-sm font-black uppercase text-white sm:text-base">
             Add to Cart · {size}
           </button>
         </div>
