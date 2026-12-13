@@ -57,24 +57,8 @@ export default function Hero() {
     setIndex(((next % slides.length) + slides.length) % slides.length);
 
   return (
-    <section
-      className="relative flex min-h-svh flex-col overflow-hidden bg-[#0b0b0c] text-[#f6f3ec]"
-      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
-      onTouchEnd={(event) => {
-        if (touchX.current !== null) {
-          const delta = event.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
-        }
-        touchX.current = null;
-      }}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0 transition-all duration-1000"
-        style={{ background: `radial-gradient(circle at 50% 55%, ${slide.glow}, transparent 45%), linear-gradient(180deg,#101114 0%,#0b0b0c 100%)` }}
-      />
-
-      <header className="sticky top-0 z-50 mx-auto flex w-full max-w-[1500px] items-center justify-between bg-[#0b0b0c]/85 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4">
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-[1500px] items-center justify-between bg-[#0b0b0c]/85 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4">
         <a href="#" aria-label="Jacket Junction home" className="leading-none">
           <span className="font-[family-name:var(--font-archivo)] text-base font-black uppercase tracking-tight sm:text-2xl">
             Jacket<span className="text-[#c6a15b]">Junction</span>
@@ -91,6 +75,23 @@ export default function Hero() {
           Cart · 0
         </a>
       </header>
+    <section
+      className="relative flex min-h-svh flex-col overflow-hidden pt-16 sm:pt-20 bg-[#0b0b0c] text-[#f6f3ec]"
+      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        if (touchX.current !== null) {
+          const delta = event.changedTouches[0].clientX - touchX.current;
+          if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
+        }
+        touchX.current = null;
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 transition-all duration-1000"
+        style={{ background: `radial-gradient(circle at 50% 55%, ${slide.glow}, transparent 45%), linear-gradient(180deg,#101114 0%,#0b0b0c 100%)` }}
+      />
+
 
       <div className="relative mx-auto w-full max-w-[1500px] flex-1 px-5 sm:px-8">
         <h1
@@ -171,5 +172,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }
