@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { useCart } from "@/lib/cart";
 
 export type ProductData = {
   slug: string;
@@ -26,7 +27,9 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
   const [quantity, setQuantity] = useState(1);
   const [cartOpen, setCartOpen] = useState(false);
   const dragX = useRef<number | null>(null);
-  const total = product.priceLkr * quantity + 400;
+  const cart = useCart();
+  const addToCart = () => { cart.add({ slug: product.slug, name: product.name, colour: product.colour, size, quantity, priceLkr: product.priceLkr, image: product.images[0].url }); setCartOpen(true); };
+  const total = cart.subtotal + 400;
 
   const turn = (direction: number) =>
     setImageIndex((current) => (current + direction + product.images.length) % product.images.length);
@@ -44,7 +47,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
           <Link className="transition hover:text-white" href="/#delivery">Delivery</Link>
           <Link className="transition hover:text-white" href="/#contact">Contact</Link>
         </nav>
-        <button type="button" onClick={() => setCartOpen(true)} className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">Cart · {quantity}</button>
+        <button type="button" onClick={() => setCartOpen(true)} className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">Cart · {cart.count}</button>
       </header>
 
       <div className="mx-auto w-full max-w-7xl px-4 pb-28 pt-24 sm:px-8 lg:pb-16">
@@ -152,7 +155,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
 
             <button
               type="button"
-              onClick={() => setCartOpen(true)}
+              onClick={addToCart}
               className="mt-7 w-full rounded-full bg-black py-4 font-[family-name:var(--font-archivo)] text-base font-black uppercase tracking-wide text-white transition hover:bg-[#c6a15b] hover:text-black"
             >
               Add to Cart
@@ -182,7 +185,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
       <div className="fixed inset-x-0 bottom-0 z-40 w-full border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <p className="shrink-0 whitespace-nowrap font-[family-name:var(--font-archivo)] text-base font-black sm:text-lg">Rs. {product.priceLkr.toLocaleString("en-LK")}</p>
-          <button type="button" onClick={() => setCartOpen(true)} className="min-w-0 flex-1 whitespace-nowrap rounded-full bg-black px-3 py-3.5 text-sm font-black uppercase text-white sm:text-base">
+          <button type="button" onClick={addToCart} className="min-w-0 flex-1 whitespace-nowrap rounded-full bg-black px-3 py-3.5 text-sm font-black uppercase text-white sm:text-base">
             Add to Cart · {size}
           </button>
         </div>
@@ -195,27 +198,29 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
               <h2 className="font-[family-name:var(--font-archivo)] text-2xl font-black uppercase">Your Cart</h2>
               <button type="button" aria-label="Close cart" onClick={() => setCartOpen(false)} className="h-10 w-10 rounded-full bg-black/5 font-black">×</button>
             </div>
-            <div className="mt-6 flex gap-4">
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#f6f3ec]">
-                <Image src={product.images[0].url} alt="" fill sizes="96px" className="object-contain" />
-              </div>
-              <div>
-                <p className="font-black">{product.name}</p>
-                <p className="text-sm text-black/60">{product.colour} · Size {size} · Qty {quantity}</p>
-                <p className="mt-1 font-black">Rs. {(product.priceLkr * quantity).toLocaleString("en-LK")}</p>
-              </div>
+            <div className="mt-6 min-w-0 space-y-4 overflow-y-auto">
+              {cart.items.length === 0 ? <p className="text-black/60">Your cart is empty.</p> : cart.items.map((item) => (
+                <div key={`${item.slug}-${item.size}`} className="flex min-w-0 gap-3">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#f6f3ec]">
+                    <Image src={item.image} alt="" fill sizes="80px" className="object-contain" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-black">{item.name}</p>
+                    <p className="text-sm text-black/60">{item.colour} · Size {item.size} · Qty {item.quantity}</p>
+                    <p className="mt-1 font-black">Rs. {(item.priceLkr * item.quantity).toLocaleString("en-LK")}</p>
+                    <button type="button" onClick={() => cart.remove(item.slug, item.size)} className="mt-1 text-sm font-bold text-red-700">Remove</button>
+                  </div>
+                </div>
+              ))}
             </div>
             <dl className="mt-8 space-y-2 border-t border-black/10 pt-5 text-sm">
               <div className="flex justify-between"><dt>Delivery</dt><dd>Rs. 400</dd></div>
               <div className="flex justify-between text-lg font-black"><dt>Total</dt><dd>Rs. {total.toLocaleString("en-LK")}</dd></div>
               <p className="text-black/60">Pay cash when jacket arrives.</p>
             </dl>
-            <a
-              href={`https://wa.me/94776978554?text=${encodeURIComponent(`Hi Jacket Junction, I want to order: ${product.colour} Premium Rider Jacket, size ${size}, quantity ${quantity}. Total Rs. ${total.toLocaleString("en-LK")} with delivery.`)}`}
-              className="mt-auto block rounded-full bg-black py-4 text-center font-black uppercase text-white transition hover:bg-[#c6a15b] hover:text-black"
-            >
-              Checkout on WhatsApp
-            </a>
+            <Link href="/checkout" className="mt-auto block rounded-full bg-black py-4 text-center font-black uppercase text-white transition hover:bg-[#c6a15b] hover:text-black">
+              Checkout · Cash on Delivery
+            </Link>
           </aside>
         </div>
       )}
