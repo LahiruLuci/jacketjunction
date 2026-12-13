@@ -34,7 +34,7 @@ export default function WhySection() {
   };
 
   return (
-    <section id="why" className="w-full overflow-x-clip bg-[#0b0b0c] text-[#f6f3ec]">
+    <section id="why" className="w-full bg-[#0b0b0c] text-[#f6f3ec]">
       <div ref={(el) => { wrapRef.current = el; }} className="relative h-[380vh]">
         <div className="sticky top-0 flex h-[100svh] min-h-[520px] flex-col justify-center overflow-hidden px-5 pb-24 pt-24 sm:px-10 lg:px-16">
           <span aria-hidden className="pointer-events-none absolute -right-4 top-16 select-none font-[family-name:var(--font-archivo)] text-[clamp(120px,22vw,300px)] font-black leading-none text-transparent" style={{ WebkitTextStroke: "1px #2c2c2e" }}>WHY</span>
