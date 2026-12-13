@@ -16,79 +16,101 @@ async function main() {
     create: { name: "Bike Jackets", slug: "bike-jackets", sortOrder: 1 },
   });
 
-  const product = await db.product.upsert({
-    where: { slug: "olive-green-premium-rider-jacket" },
-    update: {
-      name: "Premium Rider Jacket",
-      subtitle: "Olive Green",
-      description:
-        "Waterproof premium rider jacket with quilted inside and pockets. Cash on Delivery island-wide.",
-      features: ["Waterproof", "Quilted inside", "Pockets"],
-      status: "active",
-      isFeatured: true,
-      categoryId: category.id,
-    },
-    create: {
-      name: "Premium Rider Jacket",
+  const products = [
+    {
       slug: "olive-green-premium-rider-jacket",
       subtitle: "Olive Green",
-      description:
-        "Waterproof premium rider jacket with quilted inside and pockets. Cash on Delivery island-wide.",
-      features: ["Waterproof", "Quilted inside", "Pockets"],
-      status: "active",
-      isFeatured: true,
+      colour: "Olive Green",
+      skuPrefix: "JJ-OLIVE",
+      folder: "olive-green-jacket",
       sortOrder: 1,
-      categoryId: category.id,
-      seoTitle: "Premium Rider Jacket Olive Green | Jacket Junction",
-      seoDescription:
-        "Olive green waterproof rider jacket with quilted inside. Rs. 2,950. Cash on Delivery island-wide.",
+      images: [
+        { viewType: "front", file: "front.webp", alt: "Olive green premium rider jacket front view" },
+        { viewType: "side", file: "side.webp", alt: "Olive green premium rider jacket side view" },
+        { viewType: "back", file: "back.webp", alt: "Olive green premium rider jacket back view" },
+        { viewType: "inside", file: "inside.webp", alt: "Olive green premium rider jacket quilted inside" },
+      ],
     },
-  });
-
-  for (const size of SIZES) {
-    const sku = `JJ-OLIVE-${size}`;
-    const existing = await db.productVariant.findUnique({ where: { sku } });
-    const variant = await db.productVariant.upsert({
-      where: { sku },
-      update: { priceLkr: PRICE_LKR, isActive: true },
-      create: {
-        productId: product.id,
-        sku,
-        colour: "Olive Green",
-        size,
-        priceLkr: PRICE_LKR,
-        stockQuantity: STOCK_PER_SIZE,
-      },
-    });
-    if (!existing) {
-      await db.inventoryMovement.create({
-        data: {
-          variantId: variant.id,
-          changeQuantity: STOCK_PER_SIZE,
-          reason: "stock_in",
-          note: "Initial stock",
-        },
-      });
-    }
-  }
-
-  const images = [
-    { viewType: "front", file: "front.webp", alt: "Olive green premium rider jacket front view" },
-    { viewType: "side", file: "side.webp", alt: "Olive green premium rider jacket side view" },
-    { viewType: "back", file: "back.webp", alt: "Olive green premium rider jacket back view" },
-    { viewType: "inside", file: "inside.webp", alt: "Olive green premium rider jacket quilted inside" },
+    {
+      slug: "red-grey-premium-rider-jacket",
+      subtitle: "Red + Slate Grey",
+      colour: "Red + Slate Grey",
+      skuPrefix: "JJ-RED",
+      folder: "red-grey-jacket",
+      sortOrder: 2,
+      images: [
+        { viewType: "front", file: "front.webp", alt: "Red and slate grey premium rider jacket front view" },
+        { viewType: "back", file: "back.webp", alt: "Red and slate grey premium rider jacket back view" },
+      ],
+    },
+    {
+      slug: "blue-black-premium-rider-jacket",
+      subtitle: "Blue + Black",
+      colour: "Blue + Black",
+      skuPrefix: "JJ-BLUE",
+      folder: "blue-black-jacket",
+      sortOrder: 3,
+      images: [
+        { viewType: "front", file: "front.webp", alt: "Blue and black premium rider jacket front view" },
+        { viewType: "back", file: "back.webp", alt: "Blue and black premium rider jacket back view" },
+      ],
+    },
   ] as const;
 
-  await db.productImage.deleteMany({ where: { productId: product.id } });
-  await db.productImage.createMany({
-    data: images.map((image, index) => ({
-      productId: product.id,
-      url: `/images/products/olive-green-jacket/${image.file}`,
-      altText: image.alt,
-      viewType: image.viewType,
-      sortOrder: index,
-    })),
-  });
+  for (const item of products) {
+    const product = await db.product.upsert({
+      where: { slug: item.slug },
+      update: {
+        name: "Premium Rider Jacket",
+        subtitle: item.subtitle,
+        description: "Waterproof premium rider jacket with quilted inside and pockets. Cash on Delivery island-wide.",
+        features: ["Waterproof", "Quilted inside", "Pockets"],
+        status: "active",
+        isFeatured: true,
+        sortOrder: item.sortOrder,
+        categoryId: category.id,
+      },
+      create: {
+        name: "Premium Rider Jacket",
+        slug: item.slug,
+        subtitle: item.subtitle,
+        description: "Waterproof premium rider jacket with quilted inside and pockets. Cash on Delivery island-wide.",
+        features: ["Waterproof", "Quilted inside", "Pockets"],
+        status: "active",
+        isFeatured: true,
+        sortOrder: item.sortOrder,
+        categoryId: category.id,
+        seoTitle: `Premium Rider Jacket ${item.subtitle} | Jacket Junction`,
+        seoDescription: `${item.subtitle} waterproof rider jacket with quilted inside. Rs. 2,950. Cash on Delivery island-wide.`,
+      },
+    });
+
+    for (const size of SIZES) {
+      const sku = `${item.skuPrefix}-${size}`;
+      const existing = await db.productVariant.findUnique({ where: { sku } });
+      const variant = await db.productVariant.upsert({
+        where: { sku },
+        update: { priceLkr: PRICE_LKR, isActive: true },
+        create: { productId: product.id, sku, colour: item.colour, size, priceLkr: PRICE_LKR, stockQuantity: STOCK_PER_SIZE },
+      });
+      if (!existing) {
+        await db.inventoryMovement.create({
+          data: { variantId: variant.id, changeQuantity: STOCK_PER_SIZE, reason: "stock_in", note: "Initial stock" },
+        });
+      }
+    }
+
+    await db.productImage.deleteMany({ where: { productId: product.id } });
+    await db.productImage.createMany({
+      data: item.images.map((image, index) => ({
+        productId: product.id,
+        url: `/images/products/${item.folder}/${image.file}`,
+        altText: image.alt,
+        viewType: image.viewType,
+        sortOrder: index,
+      })),
+    });
+  }
 
   const existingRate = await db.deliveryRate.findFirst({
     where: { zoneName: "Island-wide" },
@@ -128,7 +150,7 @@ async function main() {
     });
   }
 
-  console.log("Seed done: Premium Rider Jacket, 5 sizes x 10 stock, Rs. 2,950");
+  console.log("Seed done: 3 jackets, 5 sizes x 10 stock each, Rs. 2,950");
 }
 
 main()
