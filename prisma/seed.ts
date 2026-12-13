@@ -83,7 +83,7 @@ async function main() {
   await db.productImage.createMany({
     data: images.map((image, index) => ({
       productId: product.id,
-      url: `/images/products/olive-rider-jacket/${image.file}`,
+      url: `/images/products/olive-green-jacket/${image.file}`,
       altText: image.alt,
       viewType: image.viewType,
       sortOrder: index,
