@@ -64,8 +64,6 @@ export default function Hero() {
   return (
     <section
       className="relative overflow-hidden bg-[#0b0b0c] text-[#f6f3ec]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       onTouchStart={(event) => {
         touchX.current = event.touches[0].clientX;
         setPaused(true);
@@ -110,7 +108,7 @@ export default function Hero() {
         </a>
       </header>
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-80px)] max-w-7xl flex-col items-center justify-center px-5 pb-14 pt-2 text-center sm:px-8">
+      <div className="relative mx-auto flex min-h-0 max-w-7xl flex-col items-center justify-center px-5 pb-10 pt-2 text-center sm:px-8">
         <div className="relative z-0">
           <p className="mb-3 text-xs font-black uppercase tracking-[0.35em] text-[#c6a15b]">
             Premium Rider Jackets · Sri Lanka
@@ -119,14 +117,14 @@ export default function Hero() {
           {/* Editorial layering: giant headline behind, jacket cutout centred over it. */}
           <h1
             key={slide.id}
-            className="hero-headline font-[family-name:var(--font-archivo)] text-[clamp(4rem,13vw,11rem)] font-black uppercase leading-[0.88] tracking-tight"
+            className="hero-headline font-[family-name:var(--font-archivo)] text-[clamp(2.8rem,7.5vw,6.5rem)] font-black uppercase leading-[0.88] tracking-tight"
           >
             <span className="block">{slide.line1}</span>
             <span className="block">{slide.line2}</span>
             <span className="hero-last-word block">{slide.line3}</span>
           </h1>
 
-          <div className="pointer-events-none relative z-10 mx-auto -mt-[clamp(6rem,16vw,11rem)] aspect-[0.92] w-full max-w-[520px]">
+          <div className="pointer-events-none relative z-10 mx-auto -mt-[clamp(2.5rem,6vw,4.5rem)] aspect-[0.92] w-full max-w-[640px]">
           {slides.map((item, itemIndex) => (
             <Image
               key={item.id}
@@ -134,7 +132,7 @@ export default function Hero() {
               alt={item.alt}
               fill
               priority={itemIndex === 0}
-              sizes="(max-width: 1024px) 90vw, 560px"
+              sizes="(max-width: 1024px) 95vw, 640px"
               className={`hero-jacket object-contain drop-shadow-[0_35px_45px_rgba(0,0,0,0.65)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 itemIndex === index
                   ? "translate-x-0 scale-100 opacity-100"
