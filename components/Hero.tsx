@@ -1,4 +1,5 @@
 "use client";
+import { useCart } from "@/lib/cart";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -40,6 +41,7 @@ const slides = [
 ];
 
 export default function Hero() {
+  const cart = useCart();
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
   const slide = slides[index];
@@ -72,7 +74,7 @@ export default function Hero() {
           <a className="transition hover:text-white" href="#contact">Contact</a>
         </nav>
         <a href="#shop" className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">
-          Cart · 0
+          Cart · {cart.count}
         </a>
       </header>
     <section
