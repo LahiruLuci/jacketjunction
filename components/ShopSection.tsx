@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type Card = {
   slug: string;
@@ -60,24 +61,24 @@ export default async function ShopSection() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (
             <article key={card.slug} className="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="relative aspect-square overflow-hidden bg-white">
+              <Link href={`/product/${card.slug}`} className="relative block aspect-square overflow-hidden bg-white">
                 <Image src={card.image} alt={card.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain transition duration-700 group-hover:scale-105" />
                 <span className="absolute left-4 top-4 rounded-full bg-black px-3 py-1 text-xs font-black uppercase tracking-wider text-white">
                   {card.stock > 0 ? "In stock" : "Sold out"}
                 </span>
-              </div>
+              </Link>
               <div className="p-5">
                 <p className="text-xs font-black uppercase tracking-[0.25em] text-[#8a6d35]">{card.colour}</p>
                 <h3 className="mt-1 font-[family-name:var(--font-archivo)] text-xl font-black uppercase">{card.name}</h3>
                 <p className="mt-2 text-sm text-black/60">Sizes {card.sizes.join(" · ")}</p>
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <p className="font-[family-name:var(--font-archivo)] text-2xl font-black">Rs. {card.priceLkr.toLocaleString("en-LK")}</p>
-                  <a
-                    href={`https://wa.me/94776978554?text=${encodeURIComponent(`Hi Jacket Junction, I want the ${card.colour} Premium Rider Jacket`)}`}
+                  <Link
+                    href={`/product/${card.slug}`}
                     className="rounded-full bg-black px-5 py-2.5 text-sm font-black text-white transition hover:bg-[#c6a15b] hover:text-black"
                   >
-                    Order Now
-                  </a>
+                    View Jacket
+                  </Link>
                 </div>
               </div>
             </article>
