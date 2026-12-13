@@ -74,9 +74,9 @@ export default function Hero() {
         style={{ background: `radial-gradient(circle at 50% 55%, ${slide.glow}, transparent 45%), linear-gradient(180deg,#101114 0%,#0b0b0c 100%)` }}
       />
 
-      <header className="relative z-30 mx-auto flex w-full max-w-[1500px] items-center justify-between px-5 py-4 sm:px-8">
+      <header className="sticky top-0 z-50 mx-auto flex w-full max-w-[1500px] items-center justify-between bg-[#0b0b0c]/85 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4">
         <a href="#" aria-label="Jacket Junction home" className="leading-none">
-          <span className="font-[family-name:var(--font-archivo)] text-xl font-black uppercase tracking-tight sm:text-2xl">
+          <span className="font-[family-name:var(--font-archivo)] text-base font-black uppercase tracking-tight sm:text-2xl">
             Jacket<span className="text-[#c6a15b]">Junction</span>
           </span>
           <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.45em] text-white/70">Sri Lanka</span>
@@ -87,7 +87,7 @@ export default function Hero() {
           <a className="transition hover:text-white" href="#delivery">Delivery</a>
           <a className="transition hover:text-white" href="#contact">Contact</a>
         </nav>
-        <a href="#shop" className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b]">
+        <a href="#shop" className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">
           Cart · 0
         </a>
       </header>
@@ -120,18 +120,18 @@ export default function Hero() {
           ))}
         </div>
 
-        <div key={`${slide.id}-copy`} className="hero-copy absolute bottom-[16svh] left-5 z-20 max-w-[240px] sm:left-8">
-          <p className="flex items-center gap-3 text-sm font-black uppercase tracking-[0.25em]" style={{ color: slide.dot === "#646b3f" ? "#a8b06a" : slide.dot }}>
+        <div key={`${slide.id}-copy`} className="hero-copy absolute inset-x-0 bottom-[21svh] z-20 mx-auto max-w-[300px] text-center sm:inset-x-auto sm:bottom-[16svh] sm:left-8 sm:mx-0 sm:max-w-[240px] sm:text-left">
+          <p className="flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.25em] sm:justify-start sm:text-sm" style={{ color: slide.dot === "#646b3f" ? "#a8b06a" : slide.dot }}>
             <span className="h-px w-8 bg-current" aria-hidden />
             {slide.colour}
           </p>
           <p className="mt-3 hidden text-white/75 sm:block">{slide.description}</p>
         </div>
 
-        <div className="absolute bottom-[15svh] right-5 z-20 grid h-28 w-28 rotate-[-8deg] place-items-center rounded-full bg-[#c6a15b] text-center text-black shadow-2xl sm:right-10 sm:h-36 sm:w-36">
+        <div className="absolute bottom-[24svh] right-3 z-20 grid h-20 w-20 sm:bottom-[15svh] sm:right-10 sm:h-36 sm:w-36 rotate-[-8deg] place-items-center rounded-full bg-[#c6a15b] text-center text-black shadow-2xl sm:right-10 sm:h-36 sm:w-36">
           <p className="leading-tight">
             <span className="block text-[10px] font-black uppercase tracking-[0.25em]">From</span>
-            <span className="block font-[family-name:var(--font-archivo)] text-xl font-black sm:text-2xl">Rs. 2,950</span>
+            <span className="block font-[family-name:var(--font-archivo)] text-sm font-black sm:text-2xl">Rs. 2,950</span>
             <span className="block text-[10px] font-black uppercase tracking-[0.2em]">S – XXL</span>
           </p>
         </div>
