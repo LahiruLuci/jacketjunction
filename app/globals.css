@@ -53,3 +53,5 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .jj-anim { animation: none !important; } }
 
 html { scroll-padding-top: 80px; scroll-behavior: smooth; }
+
+@media (max-width: 1023px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }

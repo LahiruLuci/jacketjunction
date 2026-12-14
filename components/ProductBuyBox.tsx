@@ -1,4 +1,5 @@
 "use client";
+import NavBar from "@/components/NavBar";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -36,19 +37,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
 
   return (
     <section className="w-full overflow-x-hidden bg-[#f6f3ec] text-[#111111]">
-      <header className="fixed inset-x-0 top-0 z-50 flex w-full items-center justify-between bg-[#0b0b0c]/90 px-4 py-3 text-[#f6f3ec] backdrop-blur-md sm:px-8 sm:py-4">
-        <Link href="/" aria-label="Jacket Junction home" className="leading-none">
-          <span className="font-[family-name:var(--font-archivo)] text-base font-black uppercase tracking-tight sm:text-2xl">Jacket<span className="text-[#c6a15b]">Junction</span></span>
-          <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.45em] text-white/70">Sri Lanka</span>
-        </Link>
-        <nav className="hidden items-center gap-9 text-sm font-semibold text-white/85 md:flex">
-          <Link className="transition hover:text-white" href="/#shop">Shop</Link>
-          <Link className="transition hover:text-white" href="/#sizes">Sizes</Link>
-          <Link className="transition hover:text-white" href="/#delivery">Delivery</Link>
-          <Link className="transition hover:text-white" href="/#contact">Contact</Link>
-        </nav>
-        <button type="button" onClick={() => setCartOpen(true)} className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">Cart · {cart.count}</button>
-      </header>
+      <NavBar prefix="/" onCart={() => setCartOpen(true)} />
 
       <div className="mx-auto w-full max-w-7xl px-4 pb-28 pt-24 sm:px-8 lg:pb-16">
         <Link href="/#shop" className="text-sm font-bold text-black/60 transition hover:text-black">← Back to shop</Link>

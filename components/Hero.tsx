@@ -1,5 +1,6 @@
 "use client";
 import { useCart } from "@/lib/cart";
+import NavBar from "@/components/NavBar";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -60,23 +61,7 @@ export default function Hero() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-[1500px] items-center justify-between bg-[#0b0b0c]/85 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4">
-        <a href="#" aria-label="Jacket Junction home" className="leading-none">
-          <span className="font-[family-name:var(--font-archivo)] text-base font-black uppercase tracking-tight sm:text-2xl">
-            Jacket<span className="text-[#c6a15b]">Junction</span>
-          </span>
-          <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.45em] text-white/70">Sri Lanka</span>
-        </a>
-        <nav className="hidden items-center gap-9 text-sm font-semibold text-white/85 md:flex">
-          <a className="transition hover:text-white" href="#shop">Shop</a>
-          <a className="transition hover:text-white" href="#sizes">Sizes</a>
-          <a className="transition hover:text-white" href="#delivery">Delivery</a>
-          <a className="transition hover:text-white" href="#contact">Contact</a>
-        </nav>
-        <a href="#shop" className="shrink-0 whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-bold transition hover:border-[#c6a15b] hover:text-[#c6a15b] sm:px-5 sm:py-2.5 sm:text-sm">
-          Cart · {cart.count}
-        </a>
-      </header>
+      <NavBar />
     <section
       className="relative flex min-h-svh flex-col overflow-hidden pt-16 sm:pt-20 bg-[#0b0b0c] text-[#f6f3ec]"
       onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
