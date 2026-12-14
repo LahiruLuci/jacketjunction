@@ -18,7 +18,7 @@ const fallback: Card[] = [
   { slug: "blue-black-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Blue + Black", image: "/images/products/blue-black-jacket/front.webp", alt: "Blue and black jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50 },
 ];
 
-async function getCards(): Promise<Card[]> {
+export async function getCards(): Promise<Card[]> {
   try {
     const { db } = await import("@/lib/db");
     const products = await db.product.findMany({
@@ -45,19 +45,8 @@ async function getCards(): Promise<Card[]> {
   }
 }
 
-export default async function ShopSection() {
-  const cards = await getCards();
+export function ProductCards({ cards }: { cards: Card[] }) {
   return (
-    <section id="shop" className="bg-[#f6f3ec] text-[#111111]">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-        <p className="text-xs font-black uppercase tracking-[0.35em] text-[#8a6d35]">Shop Jackets</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-[family-name:var(--font-archivo)] text-4xl font-black uppercase leading-none sm:text-6xl">
-            Choose your<br />colour<span className="text-[#c6a15b]">.</span>
-          </h2>
-          <p className="max-w-sm text-black/65">Waterproof outside, quilted inside. Cash on Delivery, island-wide in 3 days.</p>
-        </div>
-
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (
             <article key={card.slug} className="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
@@ -73,16 +62,34 @@ export default async function ShopSection() {
                 <p className="mt-2 text-sm text-black/60">Sizes {card.sizes.join(" · ")}</p>
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <p className="font-[family-name:var(--font-archivo)] text-2xl font-black">Rs. {card.priceLkr.toLocaleString("en-LK")}</p>
-                  <Link
-                    href={`/product/${card.slug}`}
-                    className="rounded-full bg-black px-5 py-2.5 text-sm font-black text-white transition hover:bg-[#c6a15b] hover:text-black"
-                  >
-                    View Jacket
-                  </Link>
+                  <Link href={`/product/${card.slug}`} className="rounded-full bg-black px-5 py-2.5 text-sm font-black text-white transition hover:bg-[#c6a15b] hover:text-black">View Jacket</Link>
                 </div>
               </div>
             </article>
           ))}
+        </div>
+  );
+}
+
+export default async function ShopSection() {
+  const cards = (await getCards()).slice(0, 3);
+  return (
+    <section id="shop" className="bg-[#f6f3ec] text-[#111111]">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <p className="text-xs font-black uppercase tracking-[0.35em] text-[#8a6d35]">Shop Jackets</p>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-archivo)] text-4xl font-black uppercase leading-none sm:text-6xl">
+            Choose your<br />colour<span className="text-[#c6a15b]">.</span>
+          </h2>
+          <p className="max-w-sm text-black/65">Waterproof outside, quilted inside. Cash on Delivery, island-wide in 3 days.</p>
+        </div>
+
+        <ProductCards cards={cards} />
+        <div className="mt-10 text-center">
+          <Link href="/shop" className="inline-flex items-center gap-3 rounded-full bg-black px-9 py-4 font-[family-name:var(--font-archivo)] font-black uppercase text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#c6a15b] hover:text-black">
+            Shop more jackets <span aria-hidden>→</span>
+          </Link>
+          <p className="mt-3 text-sm font-bold text-black/55">See every colour and variant</p>
         </div>
       </div>
     </section>
