@@ -6,6 +6,8 @@ import DeliverySection from "@/components/DeliverySection";
 import SizeHelpSection from "@/components/SizeHelpSection";
 import ContactFooterSection from "@/components/ContactFooterSection";
 
+export const instant = false;
+
 export default function Home() {
   return (
     <main className="flex-1 bg-[#0b0b0c]">
