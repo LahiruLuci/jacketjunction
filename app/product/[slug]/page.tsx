@@ -32,6 +32,15 @@ const fallback: Record<string, ProductData> = {
 
 export const instant = false;
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = fallback[slug];
+  if (!product) return {};
+  const title = `${product.colour} Premium Rider Jacket — Rs. 2,950`;
+  const description = `${product.colour} waterproof rider jacket with quilted inside. Sizes S-XXL, Rs. 2,950, Cash on Delivery island-wide in 3 days.`;
+  return { title, description, openGraph: { title, description, images: [product.images[0].url] } };
+}
+
 export function generateStaticParams() {
   return Object.keys(fallback).map((slug) => ({ slug }));
 }

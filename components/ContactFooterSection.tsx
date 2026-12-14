@@ -60,6 +60,9 @@ export default function ContactFooterSection() {
             <li><a className="transition hover:text-white" href="#sizes">Sizes</a></li>
             <li><a className="transition hover:text-white" href="#delivery">Delivery</a></li>
             <li><a className="transition hover:text-white" href="#how-to-order">How to Order</a></li>
+            <li><a className="transition hover:text-white" href="/delivery-policy">Delivery policy</a></li>
+            <li><a className="transition hover:text-white" href="/returns">Size exchange</a></li>
+            <li><a className="transition hover:text-white" href="/privacy">Privacy</a></li>
           </ul>
         </div>
         <div className="min-w-0">
