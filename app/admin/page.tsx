@@ -17,7 +17,7 @@ export default async function AdminPage() {
       phoneWhatsapp: order.phoneWhatsapp, addressLine: order.addressLine, city: order.city,
       district: order.district, customerNote: order.customerNote, totalLkr: order.totalLkr,
       orderStatus: order.orderStatus, createdAt: order.createdAt.toISOString(),
-      items: order.items.map((item: (typeof order.items)[number]) => ({ productName: item.productName, variantName: item.variantName, quantity: item.quantity })),
+      items: order.items.map((item: (typeof order.items)[number]) => ({ productName: item.productNameSnapshot, variantName: `${item.colourSnapshot} · Size ${item.sizeSnapshot}`, quantity: item.quantity })),
     }));
   } catch { error = "Could not load orders from the database."; }
   const pending = orders.filter((order) => order.orderStatus === "pending_confirmation").length;
