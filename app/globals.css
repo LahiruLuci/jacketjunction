@@ -46,3 +46,8 @@ body {
 }
 
 html, body { max-width: 100%; overflow-x: clip; }
+
+@keyframes jj-pulse { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-50%,-50%) scale(1.09); } }
+@keyframes jj-spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes jj-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+@media (prefers-reduced-motion: reduce) { .jj-anim { animation: none !important; } }

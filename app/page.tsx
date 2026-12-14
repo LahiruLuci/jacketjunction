@@ -4,6 +4,7 @@ import WhySection from "@/components/WhySection";
 import HowToOrderSection from "@/components/HowToOrderSection";
 import DeliverySection from "@/components/DeliverySection";
 import SizeHelpSection from "@/components/SizeHelpSection";
+import ContactFooterSection from "@/components/ContactFooterSection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <HowToOrderSection />
       <DeliverySection />
       <SizeHelpSection />
+      <ContactFooterSection />
     </main>
   );
 }
