@@ -43,7 +43,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
         </Link>
         <nav className="hidden items-center gap-9 text-sm font-semibold text-white/85 md:flex">
           <Link className="transition hover:text-white" href="/#shop">Shop</Link>
-          <Link className="transition hover:text-white" href="/#shop">Sizes</Link>
+          <Link className="transition hover:text-white" href="/#sizes">Sizes</Link>
           <Link className="transition hover:text-white" href="/#delivery">Delivery</Link>
           <Link className="transition hover:text-white" href="/#contact">Contact</Link>
         </nav>
