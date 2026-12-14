@@ -12,7 +12,7 @@ const steps = [
 function Scene({ active, progress }: { active: number; progress: number }) {
   const routeDraw = active < 2 ? 0 : active > 2 ? 1 : Math.min(1, Math.max(0, (progress * 4 - 2)));
   return (
-    <div className="relative mx-auto h-[29svh] min-h-[196px] w-full max-w-[560px] lg:h-[min(68vh,600px)]">
+    <div className="relative mx-auto h-[27svh] min-h-[170px] max-h-[240px] lg:max-h-none w-full max-w-[560px] lg:h-[min(68vh,600px)]">
       {/* Step 1 fan */}
       <div className={`absolute inset-0 transition-all duration-500 ${active === 0 ? "opacity-100" : "pointer-events-none scale-95 opacity-0"}`}>
         <div className="absolute left-0 top-[8%] h-[84%] w-[52%] -rotate-9"><Image src="/images/products/red-grey-jacket/front-cutout.webp" alt="Red and grey jacket" fill sizes="300px" className="object-contain drop-shadow-[0_24px_24px_rgba(0,0,0,0.25)]" /></div>
@@ -21,9 +21,9 @@ function Scene({ active, progress }: { active: number; progress: number }) {
       </div>
       {/* Step 2 phone */}
       <div className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ${active === 1 ? "opacity-100" : "pointer-events-none scale-95 opacity-0"}`}>
-        <div className="w-full max-w-[230px] -rotate-3 rounded-[2rem] bg-black p-3 shadow-2xl sm:max-w-[270px]">
-          <div className="rounded-[1.6rem] bg-[#ece5dd] p-3 text-[13px] leading-snug text-black">
-            <p className="mb-3 flex items-center gap-2 font-black"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-[10px] text-[#c6a15b]">JJ</span>Jacket Junction</p>
+        <div className="w-full max-w-[185px] -rotate-3 sm:max-w-[230px] rounded-[2rem] bg-black p-3 shadow-2xl sm:max-w-[270px]">
+          <div className="rounded-[1.6rem] bg-[#ece5dd] p-2.5 text-[11px] sm:p-3 sm:text-[13px] leading-snug text-black">
+            <p className="mb-2 flex items-center gap-2 sm:mb-3 font-black"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-[10px] text-[#c6a15b]">JJ</span>Jacket Junction</p>
             <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#dcf8c6] px-3 py-2 shadow-sm">Hi, I want the Olive jacket, size M.</p>
             <p className="mt-2 w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">Great choice! Please send your name and address.</p>
             <p className="ml-auto mt-2 w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#dcf8c6] px-3 py-2 shadow-sm">Cash on delivery, right?</p>
@@ -90,19 +90,19 @@ export default function HowToOrderSection() {
   return (
     <section id="how-to-order" className="w-full bg-[#f6f3ec] text-[#111111]">
       <div ref={(el) => { wrapRef.current = el; }} className="relative h-[360vh] lg:h-[340vh]">
-        <div className="sticky top-0 flex h-[100svh] min-h-[540px] flex-col justify-center overflow-hidden px-5 pb-24 pt-24 sm:px-10 lg:px-16">
+        <div className="sticky top-0 flex h-[100svh] min-h-[540px] flex-col justify-center overflow-hidden px-5 pb-28 pt-20 lg:pb-24 lg:pt-24 sm:px-10 lg:px-16">
           <span aria-hidden className="pointer-events-none absolute -right-3 bottom-16 select-none font-[family-name:var(--font-archivo)] text-[clamp(90px,18vw,240px)] font-black leading-none text-transparent" style={{ WebkitTextStroke: "1px #ddd5c3" }}>ORDER</span>
           <span aria-hidden className="pointer-events-none absolute left-3 top-[13%] select-none font-[family-name:var(--font-archivo)] text-[104px] font-black leading-none text-transparent opacity-30 lg:left-10 lg:top-[16%] lg:text-[220px] lg:opacity-50" style={{ WebkitTextStroke: "2.5px #c6a15b" }}>0{active + 1}</span>
 
           <div className="relative grid min-w-0 items-center gap-3 lg:grid-cols-2 lg:gap-10">
             <div className="order-2 min-w-0 lg:order-1">
               <p className="text-xs font-black uppercase tracking-[0.35em] text-[#9a7b3f]">How to order</p>
-              <h2 className="mt-2 font-[family-name:var(--font-archivo)] text-3xl font-black leading-none sm:text-5xl lg:text-6xl">Four steps. <span className="text-[#9a7b3f]">Zero risk.</span></h2>
-              <div className="relative mt-5 min-h-[168px] sm:min-h-[180px]">
+              <h2 className="mt-2 font-[family-name:var(--font-archivo)] text-[28px] font-black leading-none sm:text-5xl lg:text-6xl">Four steps. <span className="text-[#9a7b3f]">Zero risk.</span></h2>
+              <div className="relative mt-4 min-h-[150px] sm:mt-5 sm:min-h-[180px]">
                 {steps.map((step, index) => (
                   <article key={step.title} aria-hidden={index !== active} className={`absolute inset-0 transition-all duration-500 ${index === active ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-3 opacity-0"}`}>
-                    <h3 className="font-[family-name:var(--font-archivo)] text-[26px] font-black leading-tight sm:text-4xl">{step.title}</h3>
-                    <p className="mt-2 max-w-md leading-relaxed text-black/65 sm:text-lg">{step.body}</p>
+                    <h3 className="font-[family-name:var(--font-archivo)] text-[24px] font-black leading-tight sm:text-4xl">{step.title}</h3>
+                    <p className="mt-2 max-w-md text-[15px] leading-relaxed text-black/65 sm:text-lg">{step.body}</p>
                     <p className="mt-3 inline-block rounded-full border border-[#c6a15b] px-4 py-1.5 text-sm font-bold text-[#8a6d35]">{step.tag}</p>
                   </article>
                 ))}
