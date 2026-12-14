@@ -128,7 +128,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
 
             <div className="mt-7 flex items-center justify-between">
               <p className="text-sm font-black uppercase tracking-wider">Size</p>
-              <p className="text-sm text-black/55">Selected: <strong className="text-black">{size}</strong></p>
+              <p className="text-sm text-black/55">Selected: <strong className="text-black">{size}</strong> · <a href="/#sizes" className="font-bold underline">Size guide</a></p>
             </div>
             <div className="mt-3 grid grid-cols-5 gap-2">
               {product.sizes.map((item) => (

@@ -12,7 +12,7 @@ const rows = [
 ];
 const fitNotes = [
   "chest 20″, body 27″. Slim, neat fit for a smaller frame.",
-  "chest 21″, body 28″. A balanced middle fit — check your chest measurement against 21″.",
+  "chest 21″, body 28″. A balanced middle fit — compare with a jacket you own laid flat, 21″ across.",
   "chest 22″, body 29″. Comfortable room, easy over a shirt.",
   "chest 23″, body 30″. Relaxed fit with extra shoulder room.",
   "chest 24″, body 31″. Maximum room, longest body and sleeves.",
@@ -34,7 +34,7 @@ export default function SizeHelpSection() {
               Find your size<br /><span className="text-[#c39a4a]">in ten seconds.</span>
             </h2>
             <p className="mt-4 max-w-[560px] leading-[1.65] text-[#5b564a]">
-              Tap a size and see the exact jacket measurements. Measure your chest, compare, and order with confidence — no guessing, no wrong size at your door.
+              Tap a size and see the exact jacket measurements. Chest width is the jacket measured flat across the front — lay a jacket you own flat and compare. Order with confidence, no wrong size at your door.
             </p>
 
             <div role="group" aria-label="Choose size" className="mt-6 flex flex-wrap gap-[9px]">
