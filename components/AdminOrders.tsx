@@ -18,13 +18,20 @@ export default function AdminOrders({ orders }: { orders: AdminOrder[] }) {
   const router = useRouter();
   const [filter, setFilter] = useState("all");
   const [busy, setBusy] = useState("");
+  const [message, setMessage] = useState("");
   const shown = filter === "all" ? orders : orders.filter((order) => order.orderStatus === filter);
 
   async function setStatus(id: string, status: string) {
     setBusy(id);
-    await fetch("/api/admin/orders", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
-    setBusy("");
-    router.refresh();
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/orders", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error ?? "Could not update order.");
+      setMessage(`Order updated to ${labels[status]}.`);
+      router.refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not update order.");
+    } finally { setBusy(""); }
   }
 
   return (
@@ -36,6 +43,7 @@ export default function AdminOrders({ orders }: { orders: AdminOrder[] }) {
           </button>
         ))}
       </div>
+      {message && <p className="mt-5 rounded-2xl bg-[#14120e] px-5 py-3 font-bold text-[#e6c87e]">{message}</p>}
       <div className="mt-6 space-y-4">
         {shown.length === 0 && <p className="rounded-3xl bg-white p-8 text-center font-bold text-black/60">No orders here yet.</p>}
         {shown.map((order) => (
@@ -65,7 +73,7 @@ export default function AdminOrders({ orders }: { orders: AdminOrder[] }) {
             <div className="mt-5 flex flex-wrap gap-2 border-t border-black/10 pt-4">
               {Object.entries(labels).map(([key, label]) => (
                 <button key={key} disabled={busy === order.id || order.orderStatus === key} onClick={() => setStatus(order.id, key)}
-                  className="rounded-full bg-[#f4efe6] px-4 py-2 text-sm font-black transition hover:bg-[#d8ab4e] disabled:opacity-40">{label}</button>
+                  className="rounded-full bg-[#f4efe6] px-4 py-2 text-sm font-black transition hover:bg-[#d8ab4e] disabled:opacity-40">{busy === order.id ? "Saving…" : label}</button>
               ))}
             </div>
           </article>

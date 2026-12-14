@@ -9,6 +9,7 @@ export async function PATCH(request: Request) {
   if (!id || !statuses.includes(status)) return NextResponse.json({ error: "Bad request." }, { status: 400 });
   const { db } = await import("@/lib/db");
   const now = new Date();
+  const previous = await db.order.findUnique({ where: { id }, select: { orderStatus: true } });
   await db.$transaction(async (tx: any) => {
     const order = await tx.order.update({
       where: { id },
@@ -21,7 +22,7 @@ export async function PATCH(request: Request) {
         cancelledAt: status === "cancelled" ? now : undefined,
       },
     });
-    await tx.orderStatusHistory.create({ data: { orderId: order.id, status, note: "Updated in admin" } });
+    await tx.orderStatusHistory.create({ data: { orderId: order.id, oldStatus: previous?.orderStatus, newStatus: status, note: "Updated in admin" } });
   });
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, status });
 }
