@@ -264,6 +264,7 @@ a{min-height:40px}
   .diag{position:fixed;left:12px;top:calc(152px + env(safe-area-inset-top,0px));z-index:20;max-width:52%;
     font-size:10.5px;padding:5px 9px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .humanload{bottom:calc(24px + var(--dock-h,318px))}
+  .stage .poster{height:calc(100dvh - var(--dock-h,318px));object-position:50% 62%}
   /* floating dock = the Studio panel, restyled */
   .design-studio [data-panel="studio"]{position:fixed;left:10px;right:10px;z-index:16;
     bottom:calc(10px + env(safe-area-inset-bottom,0px));
@@ -15857,6 +15858,22 @@ function makeViewer(stageEl,modelScene){
     var fitW=(size.x/2)/(halfFov*Math.max(aspect,0.3));
     return Math.max(fitH,fitW)*1.10+size.z/2;
   }
+  /* Mobile only: the human head/hands reach beyond the jacket bbox,
+     and the badge/hint/status overlays + floating dock cover the top
+     and bottom of the fullscreen stage. Pull the camera back enough
+     that the whole model fits in the clear band between them on
+     first appearance (shorter phones pull back more). */
+  function frameDistance(){
+    var d=fitDistance(camera.aspect);
+    var w=stageEl.clientWidth,h=stageEl.clientHeight;
+    if(w>640||!w||!h)return d;
+    var panel=document.querySelector('[data-panel="studio"]');
+    var dockH=(panel&&!document.body.classList.contains("dock-hidden")&&panel.offsetHeight)||318;
+    var clear=h-dockH-185; /* below overlays, above dock */
+    var modelPx=1.05*w;    /* model height in px at base fit distance */
+    var factor=modelPx/Math.max(clear,h*0.30);
+    return d*Math.min(1.70,Math.max(1.18,factor));
+  }
 
   var controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.enableDamping=true;controls.dampingFactor=0.07;
@@ -15875,8 +15892,8 @@ function makeViewer(stageEl,modelScene){
       if(v==="spin"){setSpin(!controls.autoRotate);return;}
       setSpin(false);
       var az=v==="front"?0:Math.PI;
-      var dist=fitDistance(camera.aspect);
-      camera.position.set(Math.sin(az)*dist,0.12,Math.cos(az)*dist);
+      var dist=frameDistance();
+      camera.position.set(Math.sin(az)*dist,controls.target.y+0.12,Math.cos(az)*dist);
       controls.update();
     });
   });
@@ -15885,13 +15902,13 @@ function makeViewer(stageEl,modelScene){
   controls.addEventListener("start",function(){userMoved=true;});
   function resize(){
     var w=stageEl.clientWidth,h=stageEl.clientHeight;if(!w||!h)return;
-    controls.target.y=(w<=640?-0.34:0); /* mobile dock: jacket sits above the dock */
+    controls.target.y=(w<=640?-0.26:0); /* mobile: model a little lower, head clear of overlays */
     renderer.setSize(w,h);
     camera.aspect=w/h;
     /* Reframe on layout changes (desktop/phone toggle) until the
        customer takes over the camera themselves. */
     if(!userMoved){
-      var dist=fitDistance(camera.aspect);
+      var dist=frameDistance();
       controls.minDistance=dist*0.42;controls.maxDistance=dist*1.9;
       var dir=camera.position.clone().sub(controls.target).normalize();
       camera.position.copy(controls.target).add(dir.multiplyScalar(dist));
@@ -16203,7 +16220,7 @@ if(!modelPart||colourParts.length!==3||!sizePart||!presetPart||!summary||!cta)re
 var skinRows=qa('.swatches',modelPart);
 if(skinRows[1])skinRows[1].classList.add('skinrow');
 
-var TABS=[['top','Top'],['bottom','Bottom'],['stripe','Stripe'],['model','Model'],['size','Size']];
+var TABS=[['model','Model'],['top','Top'],['bottom','Bottom'],['stripe','Stripe'],['size','Size']];
 var head=document.createElement('div');head.className='dock-head';
 var tabRow=document.createElement('div');tabRow.className='dock-tabs';
 tabRow.setAttribute('role','tablist');tabRow.setAttribute('aria-label','Design choices');
@@ -16275,7 +16292,7 @@ TABS.forEach(function(t){
   b.addEventListener('click',function(){setTab(t[0]);});
   tabRow.appendChild(b);
 });
-setTab('top');
+setTab('model'); /* mobile: model/skin selection first */
 toggle.addEventListener('click',function(){
   var hidden=document.body.classList.toggle('dock-hidden');
   toggle.textContent=hidden?'Show colours ▴':'Hide colours ▾';
