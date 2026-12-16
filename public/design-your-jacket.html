@@ -54,17 +54,9 @@ a{min-height:40px}
 .refcard b{display:block;font-family:Archivo;font-size:13.5px;color:#26241d;margin-top:6px}
 .refcard span{display:block;font-size:12px;color:#6d675a;margin-top:2px}
 @media (max-width:720px){.refgrid{grid-template-columns:1fr 1fr 1fr;gap:8px}.refcard img{height:130px}.refcard b{font-size:11.5px}.refcard span{font-size:10.5px}}
-.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;
-  padding:12px 8px;margin:18px -8px 6px;background:rgba(16,16,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.toolbar .lbl{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
-.tbtn{background:var(--panel2);color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center}
-.tbtn:hover{border-color:var(--gold)}
-.tbtn.on{background:var(--gold);color:#171407;border-color:var(--gold)}
 
 /* ---------- example frame (container = device width) ---------- */
 .frame{container-type:inline-size;margin:26px auto 0;width:100%;transition:width .35s ease}
-.frame.phone{width:min(390px,100%)}
-.frame.phone .device{border:1px solid #45423a;border-radius:34px;padding:10px;background:#0a0a09;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .device{border-radius:22px}
 .ex-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:34px 2px 12px}
 .ex-head .num{font-family:Archivo;font-weight:900;font-size:15px;color:#171407;background:var(--gold);border-radius:8px;padding:3px 9px}
@@ -152,90 +144,105 @@ a{min-height:40px}
 .studio .panel{display:flex;flex-direction:column}
 .studio .panel .spacer{flex:1}
 
-/* 02 Stage */
-.stageex .stage{height:640px;border-radius:24px}
-.dock{margin-top:-8px;position:relative;z-index:2;background:rgba(26,26,25,.94);border:1px solid var(--line);
-  border-radius:20px;padding:16px 18px;backdrop-filter:blur(8px)}
-.dock .parttabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.ptab{background:var(--panel2);border:1px solid var(--line);color:var(--ivory);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px}
-.ptab.on{background:var(--gold);color:#171407;border-color:var(--gold)}
-.dock-grid{display:grid;grid-template-columns:1fr auto;gap:14px 22px;align-items:start}
-.dock .cta{margin-top:0;width:auto;padding:14px 22px}
-.dock .meta{font-size:13.5px;color:var(--muted);line-height:1.6}
-.dock .meta .code{font-family:Archivo;font-weight:900;color:var(--gold2)}
-
-/* 03 Steps */
-.steps{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
-.steps .stage{min-height:560px}
-.progress{height:7px;background:#2c2b26;border-radius:99px;overflow:hidden;margin:4px 0 16px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .35s}
-.step-q{font-family:Archivo;font-size:24px;font-weight:900;margin:0 0 4px}
-.step-sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
-.step-pane .sw{width:52px;height:52px}
-.step-nav{display:flex;gap:10px;margin-top:20px}
-.step-nav button{flex:1;border-radius:14px;font-family:Archivo;font-weight:800;font-size:15px;padding:14px}
-.btn-back{background:transparent;color:var(--ivory);border:1px solid var(--line)}
-.btn-next{background:var(--gold);color:#171407;border:1px solid var(--gold)}
-.dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#3a382e}
-.dots i.on{background:var(--gold)}
-
-/* verdict */
-.verdict{margin-top:44px;background:linear-gradient(160deg,#24231c,#171713);border:1px solid var(--gold);
-  border-radius:22px;padding:26px;text-align:center}
-.verdict h2{margin:0 0 8px;font-size:clamp(22px,3.6vw,30px);font-weight:900;text-transform:uppercase}
-.verdict h2 em{font-style:normal;color:var(--gold)}
-.verdict p{color:var(--muted);max-width:680px;margin:0 auto;line-height:1.65;font-size:15px}
-.verdict .pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.verdict .pick span{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
 .foot{text-align:center;color:#7d7767;font-size:12.5px;margin-top:26px;line-height:1.6}
 
-/* ----- narrow container = phone layout (real phone + Phone toggle) ----- */
+/* ----- narrow container = phone layout ----- */
 @container (max-width:640px){
-  .studio,.steps{grid-template-columns:1fr}
+  .studio{grid-template-columns:1fr}
   .studio .stage{min-height:430px}
-  .steps .stage{min-height:400px}
-  .stageex .stage{height:480px}
-  .dock-grid{grid-template-columns:1fr}
-  .dock .cta{width:100%}
   .panel{padding:16px}
   .size{width:52px}
   .stage .hint{font-size:11px;left:8px;bottom:8px}
   .viewbtns{right:8px;bottom:8px}
   .viewbtns button{padding:8px 10px}
 }
-/* ----- one viewer, three switchable designs ----- */
+/* ----- one viewer, Studio design only ----- */
 [hidden]{display:none!important}
 .design{display:grid;gap:16px;align-items:stretch}
 .design-studio{grid-template-columns:1.25fr 1fr}
-.design-steps{grid-template-columns:1.15fr 1fr}
-.design-stage{grid-template-columns:1fr}
 .stagecol{display:flex;flex-direction:column;gap:8px;min-width:0}
 .design .stage{flex:1}
 .design-studio .stage{min-height:600px}
-.design-steps .stage{min-height:560px}
-.design-stage .stage{height:640px;flex:none}
 [data-panel]{display:none;min-width:0}
 .design-studio [data-panel="studio"]{display:flex;flex-direction:column}
-.design-steps [data-panel="steps"]{display:block}
-.design-stage [data-panel="stage"]{display:block}
 .diag{font-size:12px;color:var(--muted);background:rgba(10,10,9,.55);
   border:1px solid var(--line);border-radius:10px;padding:8px 12px;
   line-height:1.45;word-break:break-word}
 @container (max-width:640px){
-  .design-studio,.design-steps{grid-template-columns:1fr}
+  .design-studio{grid-template-columns:1fr}
   .design-studio .stage{min-height:430px}
-  .design-steps .stage{min-height:400px}
-  .design-stage .stage{height:480px}
 }
 @media (prefers-reduced-motion:reduce){.loader .spin{animation-duration:2.4s}html{scroll-behavior:auto}}
+
+/* ---------- premium Studio animations ---------- */
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:4px 2px 14px;animation:fadeDown .7s cubic-bezier(.22,1,.36,1) both}
+.brand{font-family:Archivo;font-weight:900;letter-spacing:.04em;color:var(--ivory);text-decoration:none;font-size:18px}
+.brand span{color:var(--gold)}
+.topnav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.topnav-links a{color:var(--ivory);text-decoration:none;border:1px solid var(--line);background:rgba(26,26,25,.72);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;transition:transform .25s,border-color .25s,background .25s}
+.topnav-links a:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(201,164,92,.14)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.035);opacity:1}}
+@keyframes sheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes ctaGlow{0%,100%{box-shadow:0 10px 28px rgba(31,170,85,.22)}50%{box-shadow:0 14px 38px rgba(31,170,85,.42)}}
+.intro{animation:fadeUp .85s cubic-bezier(.22,1,.36,1) both}
+.refs{animation:fadeUp .85s .12s cubic-bezier(.22,1,.36,1) both}
+.modelnotes{animation:fadeUp .85s .22s cubic-bezier(.22,1,.36,1) both}
+.ex-head{animation:fadeUp .8s .3s cubic-bezier(.22,1,.36,1) both}
+.stagecol{animation:fadeLeft .9s .38s cubic-bezier(.22,1,.36,1) both}
+.design-studio [data-panel="studio"]{animation:fadeRight .9s .46s cubic-bezier(.22,1,.36,1) both}
+.stage{box-shadow:0 28px 70px rgba(0,0,0,.42),0 0 0 1px rgba(201,164,92,.08),0 0 90px rgba(201,164,92,.10)}
+.stage::after{content:"";position:absolute;top:0;bottom:0;width:34%;left:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,244,214,.10),transparent);animation:sheen 7s ease-in-out 1.2s infinite}
+.stage .ring i{animation:ringPulse 5.5s ease-in-out infinite}
+.panel{box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.refcard,.modelnotes div{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+.refcard:hover,.modelnotes div:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 42px rgba(0,0,0,.34)}
+.refcard:active{transform:translateY(-1px) scale(.985)}
+.sw,.size,.preset,.viewbtns button{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,background .22s,box-shadow .22s,color .22s}
+.sw:hover{transform:translateY(-3px) scale(1.09);box-shadow:0 10px 22px rgba(0,0,0,.38)}
+.sw:active,.size:active,.preset:active,.viewbtns button:active{transform:scale(.94)}
+.size:hover,.preset:hover,.viewbtns button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.size.on{box-shadow:0 10px 24px rgba(201,164,92,.28)}
+.cta{position:relative;overflow:hidden;animation:ctaGlow 3.2s ease-in-out infinite;transition:transform .25s,background .25s}
+.cta:hover{transform:translateY(-2px)}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:28%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:sheen 4.8s ease-in-out infinite}
+.designbadge.pop,[data-code].pop{display:inline-block;animation:pop .42s cubic-bezier(.22,1,.36,1)}
+.designbadge{transform-origin:left center}
+@media (max-width:640px){
+  .wrap{padding:14px 12px 48px;overflow-x:clip}
+  .topnav{align-items:flex-start}
+  .brand{font-size:16px;padding-top:8px}
+  .topnav-links a{padding:7px 11px;font-size:12px}
+  .intro{padding-top:8px}
+  .intro p{font-size:14px}
+  .refgrid{gap:7px}
+  .ex-head{margin-top:24px}
+  .design{gap:12px}
+  .design-studio .stage{min-height:min(430px,118vw)}
+  .stage .hint{max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewbtns button{min-height:40px}
+  .panel{padding:16px 14px}
+  .sw{width:44px;height:44px}
+  .size{width:52px;min-height:44px}
+  .summary .row{flex-wrap:wrap}
+  .cta{font-size:15px;padding:15px 12px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Jacket Junction"><a class="brand" href="/">JACKET<span>JUNCTION</span></a><span class="topnav-links"><a href="/shop">Shop jackets</a><a href="/">Home</a></span></nav>
 
   <header class="intro">
-    <div class="kicker">Jacket Junction · Yes bro, we can do it with this model</div>
+    <div class="kicker">Jacket Junction · The Studio</div>
     <h1>Design your jacket <em>in 3D</em></h1>
     <p>I studied your three jacket photos. The design never changes — it is always the same two-tone jacket:
        a <b style="color:var(--gold2)">top colour</b> on the upper chest, shoulders and outer sleeves, a
@@ -270,30 +277,13 @@ a{min-height:40px}
     <div><b>Every tiny detail</b><span>The jacket model exactly as designed earlier — its own real fabric wrinkles, seams and stitching, slit pockets, snap buttons, labels, collar and hem detail, nothing drawn over it — worn by your realistic man and woman models, every skin colour warm and natural, black hair with shine, hands at the cuffs, no legs. Drag to turn, pinch to zoom right in on the details.</span></div>
   </section>
 
-  <nav class="toolbar" aria-label="Examples and device preview">
-    <button class="tbtn on" type="button" data-design-btn="studio">01 Studio</button>
-    <button class="tbtn" type="button" data-design-btn="stage">02 Stage</button>
-    <button class="tbtn" type="button" data-design-btn="steps">03 Step by Step</button>
-    <span class="lbl">Preview:</span>
-    <button class="tbtn on" id="devDesktop" type="button">🖥 Desktop</button>
-    <button class="tbtn" id="devPhone" type="button">📱 Phone 390</button>
-  </nav>
 
   <div class="frame" id="frame"><div class="device">
 
-    <!-- One single 3D viewer. The 01/02/03 buttons switch the layout
-         and controls around this same canvas — the jacket loads once. -->
+    <!-- One single 3D viewer, Studio layout only. -->
     <div class="ex-head" data-head="studio">
-      <span class="num">01</span><h2>The Studio</h2><span class="rec-tag">★ Recommended</span>
+      <span class="num">3D</span><h2>The Studio</h2><span class="rec-tag">Design yours</span>
       <p>Jacket on the left, every choice on the right — realistic man or woman model, skin colour, jacket colours, size, price and order button all at once. Nothing hidden, nothing to learn.</p>
-    </div>
-    <div class="ex-head" data-head="stage" hidden>
-      <span class="num">02</span><h2>The Stage</h2>
-      <p>The jacket is the hero — huge in the centre, colour dock below. Most “wow”, best for Facebook traffic landing on one big jacket.</p>
-    </div>
-    <div class="ex-head" data-head="steps" hidden>
-      <span class="num">03</span><h2>Step by Step</h2>
-      <p>One simple question at a time — model, top colour, bottom colour, stripe, size. Easiest for first-time phone customers who get confused by many buttons.</p>
     </div>
 
     <section class="design design-studio" id="designWrap">
@@ -334,53 +324,10 @@ a{min-height:40px}
         <div class="note">We receive your exact colours, size and design code in the message.</div>
       </div>
 
-      <div class="dock" data-panel="stage">
-        <div class="parttabs" data-parttabs></div>
-        <div class="dock-grid">
-          <div>
-            <div class="part" style="margin-bottom:14px">
-              <h3><span data-dock-title>Top panel colour</span> <b data-dock-name></b></h3>
-              <div class="swatches" data-dock-swatches></div>
-            </div>
-            <div class="part" style="margin-bottom:0">
-              <h3>Size <b data-size-name>Size L</b></h3>
-              <div class="sizes" data-sizes></div>
-            </div>
-          </div>
-          <div>
-            <div class="meta">Design code <span class="code" data-code>—</span><br>
-              <span data-summary-line>—</span><br>
-              <b style="color:var(--ivory)">Rs. 2,950</b> + Rs. 400 delivery · COD</div>
-            <a class="cta" data-wa target="_blank" rel="noopener" href="#" style="margin-top:12px">Order on WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" data-panel="steps">
-        <div class="ctl-lbl"><span data-step-count>Step 1 of 5</span><span class="code" data-code style="color:var(--gold2);font-family:Archivo">—</span></div>
-        <div class="progress"><i data-progress style="width:20%"></i></div>
-        <div class="step-pane" data-step-pane></div>
-        <div class="step-nav">
-          <button type="button" class="btn-back" data-step-back>← Back</button>
-          <button type="button" class="btn-next" data-step-next>Next →</button>
-        </div>
-        <div class="dots" data-dots></div>
-      </div>
     </section>
   </div></div>
 
-  <section class="verdict">
-    <div class="kicker">My recommendation</div>
-    <h2>Pick <em>01 The Studio</em></h2>
-    <p>All choices, price and the order button are visible together, so customers finish faster and make fewer
-       mistakes — and on phones it simply stacks the controls under the jacket. Choose 02 if you want maximum
-       showroom wow, or 03 if your customers mostly order from phones and need the simplest path.
-       Tell me the number and I will build that exact design into the live site.</p>
-    <div class="pick"><span>01 · The Studio ★</span><span>02 · The Stage</span><span>03 · Step by Step</span></div>
-  </section>
-
-  <p class="foot">Examples only — live site untouched. Colours shown are for trying; before launch we confirm the exact
-     colours you have in stock and whether a custom design stays at Rs. 2,950 + Rs. 400 delivery.</p>
+  <p class="foot">Jacket Junction · Rs. 2,950 + Rs. 400 delivery island-wide · Cash on Delivery · WhatsApp 077 697 8554</p>
 </div>
 
 <script>
@@ -14774,7 +14721,6 @@ var SKINS=[
 ];
 var state={top:"maroon",bottom:"charcoal",stripe:"white",size:"L",
            model:"man",skin:"medium"};
-var dockPart="top", step=0;
 function colorById(id){
   var all=COLORS.concat(STRIPE_COLORS);
   for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];
@@ -14793,9 +14739,7 @@ function swatchBtn(part,c){
   b.addEventListener("click",function(){state[part]=c.id;applyDesign();});
   return b;
 }
-/* Man / woman + skin colour + hair colour controls. The same builder
-   feeds the Studio panel, the Stage dock "Model" tab and Step 1, and
-   applyDesign() keeps every copy in sync via the data attributes. */
+/* Man / woman + skin colour controls for the Studio panel. */
 function buildModelControls(box){
   box.innerHTML="";
   var head=document.createElement("h3");
@@ -14856,82 +14800,6 @@ PRESETS.forEach(function(pr){
   b.addEventListener("click",function(){applyPreset(pr);});
   presetBox.appendChild(b);
 });
-/* dock */
-var tabsBox=$("[data-parttabs]"), dockSw=$("[data-dock-swatches]");
-PARTS.concat([{id:"model",label:"Model"}]).forEach(function(p){
-  var b=document.createElement("button");b.type="button";b.className="ptab";b.textContent=p.label;b.dataset.docktab=p.id;
-  b.addEventListener("click",function(){dockPart=p.id;renderDock();});
-  tabsBox.appendChild(b);
-});
-function renderDock(){
-  $$("[data-docktab]").forEach(function(b){b.classList.toggle("on",b.dataset.docktab===dockPart);});
-  if(dockPart==="model"){
-    $("[data-dock-title]").textContent="Try it on a model";
-    $("[data-dock-name]").textContent=state.model==="man"?"Man":"Woman";
-    dockSw.innerHTML="";dockSw.style.display="block";
-    var holder=document.createElement("div");holder.className="part";holder.style.marginBottom="0";
-    buildModelControls(holder);dockSw.appendChild(holder);
-    syncModelControls();
-    return;
-  }
-  dockSw.style.display="";
-  var p=PARTS.filter(function(x){return x.id===dockPart;})[0];
-  $("[data-dock-title]").textContent=p.label+" colour";
-  $("[data-dock-name]").textContent=colorById(state[dockPart]).name;
-  dockSw.innerHTML="";
-  p.palette.forEach(function(c){
-    var b=swatchBtn(dockPart,c);
-    if(state[dockPart]===c.id)b.classList.add("on");
-    dockSw.appendChild(b);
-  });
-}
-/* steps */
-var pane=$("[data-step-pane]");
-function renderStep(){
-  $("[data-step-count]").textContent="Step "+(step+1)+" of 5";
-  $("[data-progress]").style.width=((step+1)/5*100)+"%";
-  var dots=$("[data-dots]");dots.innerHTML="";
-  for(var i=0;i<5;i++){var d=document.createElement("i");if(i===step)d.className="on";dots.appendChild(d);}
-  $("[data-step-back]").style.visibility=step===0?"hidden":"visible";
-  $("[data-step-next]").style.display=step===4?"none":"";
-  pane.innerHTML="";
-  if(step===0){
-    pane.innerHTML="<p class='step-q'>Who is wearing it?</p><p class='step-sub'>Man or woman and skin colour — see the jacket on a person like you. Black hair, warm skin tones — arms stay inside the sleeves, only hands show at the cuffs.</p>";
-    var holder=document.createElement("div");holder.className="part";
-    buildModelControls(holder);pane.appendChild(holder);
-    syncModelControls();
-  }else if(step<4){
-    var p=PARTS[step-1];
-    pane.innerHTML="<p class='step-q'>"+p.q+"</p><p class='step-sub'>"+p.sub+" Selected: <b style='color:var(--gold2)'>"+colorById(state[p.id]).name+"</b></p>";
-    var row=document.createElement("div");row.className="swatches";
-    p.palette.forEach(function(c){
-      var b=swatchBtn(p.id,c);
-      if(state[p.id]===c.id)b.classList.add("on");
-      row.appendChild(b);
-    });
-    pane.appendChild(row);
-  }else{
-    pane.innerHTML="<p class='step-q'>Your size &amp; order</p><p class='step-sub'>"+summaryLine()+"</p>";
-    var sizes=document.createElement("div");sizes.className="sizes";
-    SIZES.forEach(function(s){
-      var b=document.createElement("button");b.type="button";b.className="size"+(state.size===s?" on":"");b.textContent=s;
-      b.addEventListener("click",function(){state.size=s;applyDesign();});
-      sizes.appendChild(b);
-    });
-    pane.appendChild(sizes);
-    var sum=document.createElement("div");sum.className="summary";
-    sum.innerHTML="<div class='row'><span>Design code</span><span class='code'>"+designCode()+"</span></div>"+
-      "<div class='row'><span>Jacket</span><b>Rs. 2,950</b></div>"+
-      "<div class='row'><span>Delivery · pay at your door</span><b>Rs. 400</b></div>";
-    pane.appendChild(sum);
-    var a=document.createElement("a");a.className="cta";a.target="_blank";a.rel="noopener";a.href=waLink();
-    a.textContent="Order my design on WhatsApp";
-    pane.appendChild(a);
-  }
-}
-$("[data-step-back]").addEventListener("click",function(){if(step>0){step--;renderStep();}});
-$("[data-step-next]").addEventListener("click",function(){if(step<4){step++;renderStep();}});
-
 /* ---------------- summary / WhatsApp ---------------- */
 function designCode(){
   return "JJ3D-"+colorById(state.top).code+"-"+colorById(state.bottom).code+"-"+
@@ -15800,6 +15668,10 @@ function syncModelControls(){
   $$("[data-model-name]").forEach(function(el){el.textContent=state.model==="man"?"Man":"Woman";});
   $$("[data-skin-name]").forEach(function(el){el.textContent=skinById(state.skin).name;});
 }
+function pulseDesignBadge(){
+  $$("[data-design-badge],[data-code]").forEach(function(el){
+    el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");});
+}
 function applyDesign(){
   /* UI first: swatches, names, code and WhatsApp link must update even if
      a 3D call ever fails, so the buttons never look dead. */
@@ -15817,7 +15689,7 @@ function applyDesign(){
       (state.stripe==="none"?"No stripe":colorById(state.stripe).name+" stripe");
   });
   $$("[data-wa]").forEach(function(a){a.href=waLink();});
-  renderDock();renderStep();
+  pulseDesignBadge();
   /* Then the jacket itself, and draw every created 3D view right now —
      do not wait for the animation loop or for the stage to scroll into
      view, so a tap always shows its colour immediately. */
@@ -16226,34 +16098,7 @@ function startLoad(){
 }
 function loadModel(){startLoad();}
 
-/* ---------------- design switcher (same canvas) ---------------- */
-function setDesign(name){
-  var wrap=document.getElementById("designWrap");
-  wrap.className="design design-"+name;
-  $$("[data-design-btn]").forEach(function(b){
-    b.classList.toggle("on",b.dataset.designBtn===name);});
-  $$("[data-head]").forEach(function(h){h.hidden=h.dataset.head!==name;});
-  /* stage size changed: ResizeObserver resizes the renderer, and we
-     redraw immediately so the jacket never sits blank after a switch */
-  viewers.forEach(function(v){v.dirty=true;
-    requestAnimationFrame(function(){renderViewerNow(v);});});
-}
-$$("[data-design-btn]").forEach(function(b){
-  b.addEventListener("click",function(){setDesign(b.dataset.designBtn);});
-});
-
-/* ---------------- device toggle ---------------- */
-var frame=$("#frame");
-$("#devDesktop").addEventListener("click",function(){
-  frame.classList.remove("phone");
-  this.classList.add("on");$("#devPhone").classList.remove("on");
-});
-$("#devPhone").addEventListener("click",function(){
-  frame.classList.add("phone");
-  this.classList.add("on");$("#devDesktop").classList.remove("on");
-});
-
-/* A badge on every stage naming the current design, so a colour tap
+/* A badge on the stage naming the current design, so a colour tap
    is visibly registered even while the 3D model is still loading. */
 $$("[data-viewer]").forEach(function(stage){
   var b=document.createElement("div");b.className="designbadge";
