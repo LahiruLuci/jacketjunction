@@ -90,6 +90,10 @@ export default async function ShopSection() {
             Shop more jackets <span aria-hidden>→</span>
           </Link>
           <p className="mt-3 text-sm font-bold text-black/55">See every colour and variant</p>
+          <Link href="/design-your-jacket" className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-black px-9 py-4 font-[family-name:var(--font-archivo)] font-black uppercase text-black transition hover:-translate-y-0.5 hover:bg-black hover:text-[#e6c87e]">
+            Design your jacket in 3D <span aria-hidden>→</span>
+          </Link>
+          <p className="mt-3 text-sm font-bold text-black/55">Pick your own top, bottom and stripe colours</p>
         </div>
       </div>
     </section>

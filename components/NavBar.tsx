@@ -40,6 +40,7 @@ export default function NavBar({ prefix = "", onCart }: { prefix?: string; onCar
             <a key={link.label} href={`${prefix}${link.hash}`} onClick={() => setActive(link.label)}
               className={`rounded-[10px] px-3 py-2 text-sm font-semibold transition hover:bg-[#f7f2e8]/10 ${active === link.label ? "bg-[#c9a24b]/15 text-[#e6c87e]" : ""}`}>{link.label}</a>
           ))}
+          <a href="/design-your-jacket" className="rounded-[10px] px-3 py-2 text-sm font-semibold text-[#e6c87e] transition hover:bg-[#f7f2e8]/10">Design Your Jacket</a>
         </nav>
 
         <div className="flex-1" />
@@ -78,8 +79,9 @@ export default function NavBar({ prefix = "", onCart }: { prefix?: string; onCar
             { n: "01", label: "Delivery", hash: "#delivery" },
             { n: "02", label: "How to Order", hash: "#how-to-order" },
             { n: "03", label: "Contact", hash: "#contact" },
+            { n: "04", label: "Design Your Jacket", hash: "", href: "/design-your-jacket" },
           ].map((item) => (
-            <a key={item.label} href={`${prefix}${item.hash}`} onClick={() => setMenuOpen(false)}
+            <a key={item.label} href={"href" in item && item.href ? item.href : `${prefix}${item.hash}`} onClick={() => setMenuOpen(false)}
               className="flex items-center gap-4 border-b border-[#f7f2e8]/15 px-1 py-3 font-[family-name:var(--font-archivo)] text-[23px] font-extrabold">
               <span className="text-[11px] font-bold tracking-[0.15em] text-[#e6c87e]">{item.n}</span>{item.label}
               <span className="ml-auto text-[#e6c87e]">→</span>
