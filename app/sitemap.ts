@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://jacketjunction.vercel.app";
+  const base = "https://www.jacketjunction.store";
   const slugs = ["olive-green-premium-rider-jacket", "red-grey-premium-rider-jacket", "blue-black-premium-rider-jacket"];
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },
