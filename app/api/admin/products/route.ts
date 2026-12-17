@@ -81,19 +81,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: `A jacket with web address "${slug}" already exists. Change the colour/name or edit that jacket.` }, { status: 409 });
     }
 
-    // Photos: uploaded files first, pasted URLs as fallback.
+    // Photos: image upload only — backend stores file in GitHub, link in DB.
     const images: { url: string; viewType: (typeof VIEWS)[number]; altText: string; sortOrder: number }[] = [];
     for (const [index, view] of VIEWS.entries()) {
       const file = form.get(`photo_${view}`);
-      const url = String(form.get(`photoUrl_${view}`) || "").trim();
       if (file instanceof File && file.size > 0) {
         images.push({ url: await uploadProductPhoto(file, slug, view), viewType: view, altText: `${colour} ${name} ${view} view`, sortOrder: index });
-      } else if (url) {
-        if (!/^https?:\/\//.test(url) && !url.startsWith("/")) return NextResponse.json({ error: `${view} photo URL must start with https://` }, { status: 400 });
-        images.push({ url, viewType: view, altText: `${colour} ${name} ${view} view`, sortOrder: index });
       }
     }
-    if (images.length === 0) return NextResponse.json({ error: "Add at least the front photo (upload or paste a photo URL)." }, { status: 400 });
+    if (images.length === 0) return NextResponse.json({ error: "Upload at least the front photo." }, { status: 400 });
 
     const category = await db.category.upsert({
       where: { slug: "bike-jackets" },
@@ -171,12 +167,8 @@ export async function PATCH(request: Request) {
     if (form) {
       for (const [index, view] of VIEWS.entries()) {
         const file = form.get(`photo_${view}`);
-        const url = String(form.get(`photoUrl_${view}`) || "").trim();
-        if (file instanceof File && file.size > 0) {
+          if (file instanceof File && file.size > 0) {
           newImages.push({ url: await uploadProductPhoto(file, existing.slug, view), viewType: view, altText: `${existing.subtitle ?? ""} ${existing.name} ${view} view`, sortOrder: index });
-        } else if (url) {
-          if (!/^https?:\/\//.test(url) && !url.startsWith("/")) return NextResponse.json({ error: `${view} photo URL must start with https://` }, { status: 400 });
-          newImages.push({ url, viewType: view, altText: `${existing.subtitle ?? ""} ${existing.name} ${view} view`, sortOrder: index });
         }
       }
     }

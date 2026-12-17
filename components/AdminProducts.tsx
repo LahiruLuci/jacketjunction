@@ -11,10 +11,10 @@ type Product = {
 
 const SIZES = ["S", "M", "L", "XL", "XXL"];
 const VIEWS = [
-  { key: "front", label: "Front photo *" },
-  { key: "back", label: "Back photo" },
-  { key: "side", label: "Side photo" },
-  { key: "inside", label: "Inside photo" },
+  { key: "front", label: "Upload front photo to GitHub *" },
+  { key: "back", label: "Upload back photo to GitHub" },
+  { key: "side", label: "Upload side photo to GitHub" },
+  { key: "inside", label: "Upload inside photo to GitHub" },
 ] as const;
 
 // Shrink big phone photos in the browser before upload (max 1600px, JPEG),
@@ -112,8 +112,6 @@ export default function AdminProducts() {
         const inputEl = document.getElementById(`edit-photo-${product.id}-${view.key}`) as HTMLInputElement | null;
         const file = inputEl?.files?.[0];
         if (file) form.set(`photo_${view.key}`, file);
-        const urlEl = document.getElementById(`edit-photo-url-${product.id}-${view.key}`) as HTMLInputElement | null;
-        if (urlEl?.value.trim()) form.set(`photoUrl_${view.key}`, urlEl.value.trim());
       }
       const res = await fetch("/api/admin/products", { method: "PATCH", body: await shrinkFormPhotos(form) });
       const data = await res.json();
@@ -146,7 +144,7 @@ export default function AdminProducts() {
       {error && <p className="rounded-2xl bg-red-50 p-4 font-bold text-red-700" role="alert">{error}</p>}
       {!storageOk && (
         <p className="rounded-2xl bg-amber-50 p-4 font-bold text-amber-900">
-          GitHub photo upload is not set up yet. You can still add jackets by pasting photo URLs below.
+          GitHub photo upload is not set up yet, so photo upload will not work.
           To enable uploads, add GITHUB_TOKEN in Vercel (fine-grained token, Contents write, only this repo — never send it in chat).
         </p>
       )}
@@ -198,7 +196,7 @@ export default function AdminProducts() {
                   const file = e.target.files?.[0];
                   setPreviews((p) => ({ ...p, [view.key]: file ? URL.createObjectURL(file) : "" }));
                 }} />
-              <input name={`photoUrl_${view.key}`} className={`${input} mt-2`} placeholder="…or paste photo URL https://" aria-label={`${view.label} URL`} />
+              <p className="mt-1 text-xs font-semibold text-black/50">Choose image file — backend stores it in GitHub, link saves in database.</p>
             </div>
           ))}
         </div>
@@ -265,8 +263,16 @@ export default function AdminProducts() {
                     {VIEWS.map((view) => (
                       <div key={view.key} className="rounded-2xl bg-[#f6f3ec] p-3">
                         <label className={label} htmlFor={`edit-photo-${product.id}-${view.key}`}>{view.label.replace(" *", "")}</label>
-                        <input id={`edit-photo-${product.id}-${view.key}`} type="file" accept="image/jpeg,image/png,image/webp" className="mt-2 w-full text-sm font-semibold" />
-                        <input id={`edit-photo-url-${product.id}-${view.key}`} className={`${input} mt-2`} placeholder="…or paste photo URL https://" aria-label={`${view.label} URL`} />
+                        {previews[`edit-${product.id}-${view.key}`] && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={previews[`edit-${product.id}-${view.key}`]} alt={`${view.key} preview`} className="mt-2 h-32 w-full rounded-xl bg-white object-contain" />
+                        )}
+                        <input id={`edit-photo-${product.id}-${view.key}`} type="file" accept="image/jpeg,image/png,image/webp" className="mt-2 w-full text-sm font-semibold"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            setPreviews((p) => ({ ...p, [`edit-${product.id}-${view.key}`]: file ? URL.createObjectURL(file) : "" }));
+                          }} />
+                        <p className="mt-1 text-xs font-semibold text-black/50">Choose image file — backend stores it in GitHub, link saves in database.</p>
                       </div>
                     ))}
                   </div>
