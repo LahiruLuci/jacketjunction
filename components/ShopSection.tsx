@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { unstable_cache } from "next/cache";
 
 type Card = {
   slug: string;
@@ -18,7 +19,7 @@ const fallback: Card[] = [
   { slug: "blue-black-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Blue + Black", image: "/images/products/blue-black-jacket/front.webp", alt: "Blue and black jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50 },
 ];
 
-export async function getCards(): Promise<Card[]> {
+async function fetchCards(): Promise<Card[]> {
   try {
     const { db } = await import("@/lib/db");
     const products = await db.product.findMany({
@@ -43,6 +44,43 @@ export async function getCards(): Promise<Card[]> {
   } catch {
     return fallback;
   }
+}
+
+// Product cards change rarely; cache the database query for 60 seconds so
+// homepage and shop visitors are not waiting on Supabase on every request.
+// Checkout still checks live stock in its own transaction before ordering.
+export const getCards = unstable_cache(fetchCards, ["jacket-junction-product-cards"], {
+  revalidate: 60,
+  tags: ["product-cards"],
+});
+
+export function ShopSectionSkeleton() {
+  return (
+    <section id="shop" className="bg-[#f6f3ec] text-[#111111]" aria-busy="true" aria-label="Loading jackets">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <p className="text-xs font-black uppercase tracking-[0.35em] text-[#8a6d35]">Shop Jackets</p>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-archivo)] text-4xl font-black uppercase leading-none sm:text-6xl">
+            Choose your<br />colour<span className="text-[#c6a15b]">.</span>
+          </h2>
+          <p className="max-w-sm text-black/65">Waterproof outside, quilted inside. Cash on Delivery, island-wide in 3 days.</p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+          {[0, 1, 2].map((index) => (
+            <div key={index} className="animate-pulse overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5" style={{ animationDelay: `${index * 150}ms` }}>
+              <div className="aspect-square bg-black/10" />
+              <div className="space-y-3 p-5">
+                <div className="h-3 w-1/3 rounded bg-black/10" />
+                <div className="h-6 w-3/4 rounded bg-black/10" />
+                <div className="h-8 w-1/2 rounded bg-black/10" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-sm font-bold text-black/55">Loading jackets…</p>
+      </div>
+    </section>
+  );
 }
 
 export function ProductCards({ cards }: { cards: Card[] }) {
