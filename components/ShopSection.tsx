@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 
-type Card = {
+export type Card = {
   slug: string;
   name: string;
   colour: string;
@@ -11,12 +11,13 @@ type Card = {
   priceLkr: number;
   sizes: string[];
   stock: number;
+  createdAt: string;
 };
 
 const fallback: Card[] = [
-  { slug: "olive-green-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Olive Green", image: "/images/products/olive-green-jacket/front.webp", alt: "Olive green jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50 },
-  { slug: "red-grey-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Red + Slate Grey", image: "/images/products/red-grey-jacket/front.webp", alt: "Red and slate grey jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50 },
-  { slug: "blue-black-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Blue + Black", image: "/images/products/blue-black-jacket/front.webp", alt: "Blue and black jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50 },
+  { slug: "olive-green-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Olive Green", image: "/images/products/olive-green-jacket/front.webp", alt: "Olive green jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50, createdAt: "2026-12-13T00:00:00.000Z" },
+  { slug: "red-grey-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Red + Slate Grey", image: "/images/products/red-grey-jacket/front.webp", alt: "Red and slate grey jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50, createdAt: "2026-12-13T00:00:00.000Z" },
+  { slug: "blue-black-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Blue + Black", image: "/images/products/blue-black-jacket/front.webp", alt: "Blue and black jacket front view", priceLkr: 2950, sizes: ["S", "M", "L", "XL", "XXL"], stock: 50, createdAt: "2026-12-13T00:00:00.000Z" },
 ];
 
 async function fetchCards(): Promise<Card[]> {
@@ -40,6 +41,7 @@ async function fetchCards(): Promise<Card[]> {
       priceLkr: product.variants[0]?.priceLkr ?? 2950,
       sizes: product.variants.map((variant: (typeof product.variants)[number]) => variant.size),
       stock: product.variants.reduce((sum: number, variant: (typeof product.variants)[number]) => sum + variant.stockQuantity, 0),
+      createdAt: product.createdAt instanceof Date ? product.createdAt.toISOString() : String(product.createdAt),
     }));
   } catch {
     return fallback;
@@ -83,9 +85,9 @@ export function ShopSectionSkeleton() {
   );
 }
 
-export function ProductCards({ cards }: { cards: Card[] }) {
+export function ProductCards({ cards, dense = false }: { cards: Card[]; dense?: boolean }) {
   return (
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={dense ? "grid gap-4 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
           {cards.map((card) => (
             <article key={card.slug} className="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
               <Link href={`/product/${card.slug}`} className="relative block aspect-square overflow-hidden bg-white">
@@ -94,13 +96,13 @@ export function ProductCards({ cards }: { cards: Card[] }) {
                   {card.stock > 0 ? "In stock" : "Sold out"}
                 </span>
               </Link>
-              <div className="p-5">
+              <div className={dense ? "p-3 sm:p-5" : "p-5"}>
                 <p className="text-xs font-black uppercase tracking-[0.25em] text-[#8a6d35]">{card.colour}</p>
-                <h3 className="mt-1 font-[family-name:var(--font-archivo)] text-xl font-black uppercase">{card.name}</h3>
+                <h3 className={`mt-1 font-[family-name:var(--font-archivo)] font-black uppercase ${dense ? "text-sm sm:text-xl" : "text-xl"}`}>{card.name}</h3>
                 <p className="mt-2 text-sm text-black/60">Sizes {card.sizes.join(" · ")}</p>
-                <div className="mt-4 flex items-center justify-between gap-3">
-                  <p className="font-[family-name:var(--font-archivo)] text-2xl font-black">Rs. {card.priceLkr.toLocaleString("en-LK")}</p>
-                  <Link href={`/product/${card.slug}`} className="rounded-full bg-black px-5 py-2.5 text-sm font-black text-white transition hover:bg-[#c6a15b] hover:text-black">View Jacket</Link>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <p className={`font-[family-name:var(--font-archivo)] font-black ${dense ? "text-base sm:text-2xl" : "text-2xl"}`}>Rs. {card.priceLkr.toLocaleString("en-LK")}</p>
+                  <Link href={`/product/${card.slug}`} className={`rounded-full bg-black font-black text-white transition hover:bg-[#c6a15b] hover:text-black ${dense ? "px-3 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm" : "px-5 py-2.5 text-sm"}`}>View Jacket</Link>
                 </div>
               </div>
             </article>

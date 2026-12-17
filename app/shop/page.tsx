@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
-import { getCards, ProductCards } from "@/components/ShopSection";
+import { getCards } from "@/components/ShopSection";
+import ShopBrowser from "@/components/ShopBrowser";
 
 export const instant = false;
 export const metadata = {
@@ -21,7 +22,7 @@ export default async function ShopPage() {
           </h1>
           <p className="max-w-sm text-black/65">Rs. 2,950 every jacket. Waterproof outside, quilted inside, sizes S–XXL. Cash on Delivery, island-wide in 3 days.</p>
         </div>
-        <ProductCards cards={cards} />
+        <ShopBrowser cards={cards} />
         <div className="mt-12 rounded-3xl bg-[#14120e] p-8 text-center text-[#f7f2e8] sm:p-10">
           <h2 className="font-[family-name:var(--font-archivo)] text-3xl font-black uppercase">Not sure your size?</h2>
           <p className="mx-auto mt-3 max-w-md text-[#c9c2b4]">Check the size guide, or WhatsApp us and we will help you choose.</p>

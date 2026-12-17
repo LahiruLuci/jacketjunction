@@ -136,14 +136,50 @@ export async function PATCH(request: Request) {
   const denied = await requireAdmin();
   if (denied) return denied;
   try {
-    const body = await request.json().catch(() => ({}));
-    const { id, name, colour, description, features, priceLkr, status, isFeatured, stocks } = body ?? {};
+    // Edit sends multipart form data so replacement photos can ride along;
+    // plain JSON still works for text-only edits.
+    let body: Record<string, unknown> = {};
+    let form: FormData | null = null;
+    if ((request.headers.get("content-type") || "").includes("multipart/form-data")) {
+      form = await request.formData();
+      body = {
+        id: String(form.get("id") || ""),
+        name: String(form.get("name") || ""),
+        colour: String(form.get("colour") || ""),
+        description: String(form.get("description") || ""),
+        features: String(form.get("features") || "").split("\n"),
+        priceLkr: Number(form.get("priceLkr")),
+        status: String(form.get("status") || ""),
+        isFeatured: form.get("isFeatured") === "true",
+        stocks: Object.fromEntries(SIZES.map((size) => [size, Number(form?.get(`stock_${size}`) ?? NaN)])),
+      };
+    } else {
+      body = await request.json().catch(() => ({}));
+    }
+    const { id, name, colour, description, features, priceLkr, status, isFeatured, stocks } = body as {
+      id?: string; name?: string; colour?: string; description?: string; features?: string[];
+      priceLkr?: number; status?: string; isFeatured?: boolean; stocks?: Record<string, number>;
+    };
     if (!id) return NextResponse.json({ error: "Missing jacket." }, { status: 400 });
-    if (status !== undefined && !STATUSES.includes(status)) return NextResponse.json({ error: "Bad status." }, { status: 400 });
+    if (status !== undefined && status !== "" && !STATUSES.includes(status as (typeof STATUSES)[number])) return NextResponse.json({ error: "Bad status." }, { status: 400 });
     if (priceLkr !== undefined && (!Number.isInteger(priceLkr) || priceLkr <= 0)) return NextResponse.json({ error: "Price must be a whole rupee amount above 0." }, { status: 400 });
     const { db } = await import("@/lib/db");
     const existing = await db.product.findUnique({ where: { id }, include: { variants: true } });
     if (!existing) return NextResponse.json({ error: "Jacket not found." }, { status: 404 });
+    // Replacement photos upload to GitHub first; links replace the old view.
+    const newImages: { url: string; viewType: (typeof VIEWS)[number]; altText: string; sortOrder: number }[] = [];
+    if (form) {
+      for (const [index, view] of VIEWS.entries()) {
+        const file = form.get(`photo_${view}`);
+        const url = String(form.get(`photoUrl_${view}`) || "").trim();
+        if (file instanceof File && file.size > 0) {
+          newImages.push({ url: await uploadProductPhoto(file, existing.slug, view), viewType: view, altText: `${existing.subtitle ?? ""} ${existing.name} ${view} view`, sortOrder: index });
+        } else if (url) {
+          if (!/^https?:\/\//.test(url) && !url.startsWith("/")) return NextResponse.json({ error: `${view} photo URL must start with https://` }, { status: 400 });
+          newImages.push({ url, viewType: view, altText: `${existing.subtitle ?? ""} ${existing.name} ${view} view`, sortOrder: index });
+        }
+      }
+    }
     await db.$transaction(async (tx: Prisma.TransactionClient) => {
       await tx.product.update({
         where: { id },
@@ -152,9 +188,13 @@ export async function PATCH(request: Request) {
           subtitle: typeof colour === "string" && colour.trim() ? colour.trim() : undefined,
           description: typeof description === "string" ? description.trim() || null : undefined,
           features: Array.isArray(features) ? features.map(String).map((f: string) => f.trim()).filter(Boolean).slice(0, 12) : undefined,
-          status: status as (typeof STATUSES)[number] | undefined, isFeatured: typeof isFeatured === "boolean" ? isFeatured : undefined,
+          status: status ? (status as (typeof STATUSES)[number]) : undefined, isFeatured: typeof isFeatured === "boolean" ? isFeatured : undefined,
         },
       });
+      for (const image of newImages) {
+        await tx.productImage.deleteMany({ where: { productId: id, viewType: image.viewType } });
+        await tx.productImage.create({ data: { productId: id, ...image } });
+      }
       for (const variant of existing.variants) {
         const nextStock = stocks && Number.isInteger(stocks[variant.size]) ? stocks[variant.size] : undefined;
         if (nextStock !== undefined && nextStock < 0) throw new Error("Stock cannot be below 0.");

@@ -17,6 +17,34 @@ const VIEWS = [
   { key: "inside", label: "Inside photo" },
 ] as const;
 
+// Shrink big phone photos in the browser before upload (max 1600px, JPEG),
+/* so GitHub storage stays light and uploads stay fast. */
+async function shrinkPhoto(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.size < 600 * 1024) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    if (scale === 1 && file.size < 2 * 1024 * 1024) return file;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
+async function shrinkFormPhotos(form: FormData) {
+  for (const view of VIEWS) {
+    const file = form.get(`photo_${view.key}`);
+    if (file instanceof File && file.size > 0) form.set(`photo_${view.key}`, await shrinkPhoto(file));
+  }
+  return form;
+}
+
 const input = "w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 font-semibold outline-none focus:border-[#c6a15b]";
 const label = "block text-xs font-black uppercase tracking-wider text-black/55";
 
@@ -48,7 +76,7 @@ export default function AdminProducts() {
     event.preventDefault();
     setSaving("add"); setMessage(""); setError("");
     try {
-      const res = await fetch("/api/admin/products", { method: "POST", body: new FormData(event.currentTarget) });
+      const res = await fetch("/api/admin/products", { method: "POST", body: await shrinkFormPhotos(new FormData(event.currentTarget)) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not add the jacket.");
       setMessage(data.message);
@@ -70,16 +98,24 @@ export default function AdminProducts() {
   async function save(product: Product) {
     setSaving(product.id); setMessage(""); setError("");
     try {
-      const res = await fetch("/api/admin/products", {
-        method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: product.id, name: product.name, colour: product.subtitle,
-          description: product.description, features: product.features,
-          priceLkr: product.variants[0]?.priceLkr, status: product.status,
-          isFeatured: product.isFeatured,
-          stocks: Object.fromEntries(product.variants.map((v) => [v.size, v.stockQuantity])),
-        }),
-      });
+      const form = new FormData();
+      form.set("id", product.id);
+      form.set("name", product.name);
+      form.set("colour", product.subtitle);
+      form.set("description", product.description);
+      form.set("features", product.features.join("\n"));
+      form.set("priceLkr", String(product.variants[0]?.priceLkr ?? 2950));
+      form.set("status", product.status);
+      form.set("isFeatured", String(product.isFeatured));
+      for (const v of product.variants) form.set(`stock_${v.size}`, String(v.stockQuantity));
+      for (const view of VIEWS) {
+        const inputEl = document.getElementById(`edit-photo-${product.id}-${view.key}`) as HTMLInputElement | null;
+        const file = inputEl?.files?.[0];
+        if (file) form.set(`photo_${view.key}`, file);
+        const urlEl = document.getElementById(`edit-photo-url-${product.id}-${view.key}`) as HTMLInputElement | null;
+        if (urlEl?.value.trim()) form.set(`photoUrl_${view.key}`, urlEl.value.trim());
+      }
+      const res = await fetch("/api/admin/products", { method: "PATCH", body: await shrinkFormPhotos(form) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not save.");
       setMessage(`${product.subtitle} — ${data.message}`);
@@ -110,14 +146,14 @@ export default function AdminProducts() {
       {error && <p className="rounded-2xl bg-red-50 p-4 font-bold text-red-700" role="alert">{error}</p>}
       {!storageOk && (
         <p className="rounded-2xl bg-amber-50 p-4 font-bold text-amber-900">
-          Photo upload storage is not configured yet. You can still add jackets by pasting photo URLs below.
-          To enable uploads, set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel (values from Supabase, never in chat).
+          GitHub photo upload is not set up yet. You can still add jackets by pasting photo URLs below.
+          To enable uploads, add GITHUB_TOKEN in Vercel (fine-grained token, Contents write, only this repo — never send it in chat).
         </p>
       )}
 
       <form onSubmit={addJacket} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-7">
         <h2 className="font-[family-name:var(--font-archivo)] text-2xl font-black uppercase">Add a new jacket</h2>
-        <p className="mt-1 text-sm font-semibold text-black/55">Fill colour, price, stock and front photo. It appears in the shop automatically.</p>
+        <p className="mt-1 text-sm font-semibold text-black/55">Fill colour, price, stock and front photo. Photo saves to GitHub, link saves in the database, jacket appears in the shop automatically.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div><label className={label} htmlFor="name">Jacket name</label>
             <input id="name" name="name" className={input} defaultValue="Premium Rider Jacket" required /></div>
@@ -220,6 +256,18 @@ export default function AdminProducts() {
                           onChange={(e) => patchVariant(product.id, variant.size, Number(e.target.value))}
                           className="mt-1 w-full rounded-xl border border-black/15 px-2 py-2.5 text-center font-semibold outline-none focus:border-[#c6a15b]" />
                       </label>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <span className={label}>Replace photos (optional — new photo saves to GitHub)</span>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    {VIEWS.map((view) => (
+                      <div key={view.key} className="rounded-2xl bg-[#f6f3ec] p-3">
+                        <label className={label} htmlFor={`edit-photo-${product.id}-${view.key}`}>{view.label.replace(" *", "")}</label>
+                        <input id={`edit-photo-${product.id}-${view.key}`} type="file" accept="image/jpeg,image/png,image/webp" className="mt-2 w-full text-sm font-semibold" />
+                        <input id={`edit-photo-url-${product.id}-${view.key}`} className={`${input} mt-2`} placeholder="…or paste photo URL https://" aria-label={`${view.label} URL`} />
+                      </div>
                     ))}
                   </div>
                 </div>
