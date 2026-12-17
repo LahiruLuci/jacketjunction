@@ -65,11 +65,12 @@ export async function POST(request: Request) {
     const description = String(form.get("description") || "").trim();
     const features = String(form.get("features") || "").split("\n").map((f) => f.trim()).filter(Boolean).slice(0, 12);
     const priceLkr = Number(form.get("priceLkr"));
-    const status = String(form.get("status") || "active");
+    const statusRaw = String(form.get("status") || "active");
     const isFeatured = form.get("isFeatured") === "true";
     if (!name || !colour) return NextResponse.json({ error: "Jacket name and colour are required." }, { status: 400 });
     if (!Number.isInteger(priceLkr) || priceLkr <= 0) return NextResponse.json({ error: "Price must be a whole rupee amount above 0." }, { status: 400 });
-    if (!STATUSES.includes(status as (typeof STATUSES)[number])) return NextResponse.json({ error: "Bad status." }, { status: 400 });
+    if (!STATUSES.includes(statusRaw as (typeof STATUSES)[number])) return NextResponse.json({ error: "Bad status." }, { status: 400 });
+    const status = statusRaw as (typeof STATUSES)[number];
     const stocks = SIZES.map((size) => Number(form.get(`stock_${size}`) ?? 0));
     if (stocks.some((s) => !Number.isInteger(s) || s < 0)) return NextResponse.json({ error: "Stock must be 0 or more for every size." }, { status: 400 });
 
@@ -81,7 +82,7 @@ export async function POST(request: Request) {
     }
 
     // Photos: uploaded files first, pasted URLs as fallback.
-    const images: { url: string; viewType: string; altText: string; sortOrder: number }[] = [];
+    const images: { url: string; viewType: (typeof VIEWS)[number]; altText: string; sortOrder: number }[] = [];
     for (const [index, view] of VIEWS.entries()) {
       const file = form.get(`photo_${view}`);
       const url = String(form.get(`photoUrl_${view}`) || "").trim();
@@ -151,7 +152,7 @@ export async function PATCH(request: Request) {
           subtitle: typeof colour === "string" && colour.trim() ? colour.trim() : undefined,
           description: typeof description === "string" ? description.trim() || null : undefined,
           features: Array.isArray(features) ? features.map(String).map((f: string) => f.trim()).filter(Boolean).slice(0, 12) : undefined,
-          status, isFeatured: typeof isFeatured === "boolean" ? isFeatured : undefined,
+          status: status as (typeof STATUSES)[number] | undefined, isFeatured: typeof isFeatured === "boolean" ? isFeatured : undefined,
         },
       });
       for (const variant of existing.variants) {
