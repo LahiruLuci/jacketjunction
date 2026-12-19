@@ -14883,15 +14883,148 @@ function summaryLine(){
   return "Top "+colorById(state.top).name+" · Bottom "+colorById(state.bottom).name+
          " · Stripe "+colorById(state.stripe).name+" · Size "+state.size;
 }
-function waLink(){
+function waLink(imageUrl){
   var msg="Hi Jacket Junction! I designed my jacket in 3D.\n"+
     "Design code: "+designCode()+"\n"+
     "Top colour (upper chest + outer sleeves): "+colorById(state.top).name+
     "\nBottom colour (lower body + inner sleeves + collar): "+colorById(state.bottom).name+
     "\nChest stripe: "+colorById(state.stripe).name+
-    "\nSize: "+state.size+"\nPrice: Rs. 2,950 + Rs. 400 delivery (COD)\nPlease confirm my order.";
+    "\nSize: "+state.size+
+    "\nModel: "+(state.model==="woman"?"Woman":"Man")+" · Skin: "+skinById(state.skin).name+
+    (imageUrl?"\nMy designed jacket picture: "+imageUrl:"")+
+    "\nPrice: Rs. 2,950 + Rs. 400 delivery (COD)\nPlease confirm my order.";
   return "https://wa.me/94776978554?text="+encodeURIComponent(msg);
 }
+
+/* ---- design snapshot: capture front view, upload, WhatsApp with picture link ---- */
+var snapshotBusy=false;
+function captureDesignImage(){
+  var v=viewers[0];
+  if(!v||!v.renderer||!v.renderer.domElement)throw new Error("3D view is not ready yet");
+  var savedPos=v.camera.position.clone(), savedTarget=v.controls.target.clone();
+  var savedSpin=v.controls.autoRotate;
+  try{
+    if(v.setFrontView)v.setFrontView();
+    v.controls.autoRotate=false;
+    v.controls.update();
+    v.renderer.shadowMap.needsUpdate=true;
+    v.renderer.render(v.scene,v.camera);
+    /* Read pixels in the same task as the render, so no
+       preserveDrawingBuffer (extra phone memory) is needed. */
+    var src=v.renderer.domElement;
+    var shot=document.createElement("canvas");shot.width=1080;shot.height=1350;
+    var ctx=shot.getContext("2d");
+    var grad=ctx.createRadialGradient(540,520,80,540,620,900);
+    grad.addColorStop(0,"#2a251c");grad.addColorStop(1,"#0d0d0d");
+    ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);
+    var scale=Math.max(1080/src.width,1080/src.height);
+    var dw=src.width*scale,dh=src.height*scale;
+    ctx.drawImage(src,(1080-dw)/2,90+(1080-dh)/2,dw,dh);
+    ctx.fillStyle="#c9a24b";ctx.font="800 34px Archivo, Arial, sans-serif";
+    ctx.textAlign="center";ctx.fillText("JACKET JUNCTION",540,64);
+    ctx.fillStyle="#f7f2e8";ctx.font="800 40px Archivo, Arial, sans-serif";
+    ctx.fillText(designCode(),540,1245);
+    ctx.fillStyle="#d8cfba";ctx.font="600 30px Inter, Arial, sans-serif";
+    ctx.fillText(colorById(state.top).name+" + "+colorById(state.bottom).name+
+      " · "+colorById(state.stripe).name+" stripe · Size "+state.size,540,1295);
+    return shot.toDataURL("image/jpeg",0.88);
+  }finally{
+    v.camera.position.copy(savedPos);v.controls.target.copy(savedTarget);
+    v.controls.autoRotate=savedSpin;v.controls.update();v.dirty=true;
+    try{renderViewerNow(v);}catch(e){}
+  }
+}
+function dataUrlToBlob(dataUrl){
+  var parts=dataUrl.split(","),mime=parts[0].match(/:(.*?);/)[1];
+  var bin=atob(parts[1]),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+}
+function snapshotStatus(anchor,html){
+  var box=document.getElementById("snapshotStatus");
+  if(!box){
+    box=document.createElement("div");box.id="snapshotStatus";
+    box.setAttribute("role","status");
+    box.style.cssText="margin-top:10px;padding:12px 14px;border-radius:14px;"+
+      "background:rgba(20,18,14,.92);color:#f7f2e8;font:600 14px/1.5 Inter,Arial,sans-serif;"+
+      "border:1px solid rgba(201,162,75,.55);text-align:center";
+    anchor.parentNode.insertBefore(box,anchor.nextSibling);
+  }
+  box.innerHTML=html;box.style.display=html?"":"none";
+  return box;
+}
+function orderOnWhatsApp(anchor){
+  if(snapshotBusy)return;
+  snapshotBusy=true;
+  var original=anchor.innerHTML;
+  anchor.setAttribute("aria-disabled","true");
+  anchor.style.pointerEvents="none";anchor.style.opacity=".75";
+  anchor.innerHTML="Saving your design picture…";
+  snapshotStatus(anchor,"Saving your designed jacket picture, then WhatsApp opens…");
+  /* Open the tab inside the tap so phone popup blockers allow it. */
+  var win=null;try{win=window.open("about:blank","_blank");}catch(e){}
+  function finish(){
+    snapshotBusy=false;anchor.innerHTML=original;
+    anchor.removeAttribute("aria-disabled");
+    anchor.style.pointerEvents="";anchor.style.opacity="";
+  }
+  function goWhatsApp(imageUrl){
+    var url=waLink(imageUrl);
+    finish();
+    if(win&&!win.closed){win.location.href=url;}
+    else{window.location.href=url;}
+  }
+  var dataUrl=null;
+  try{dataUrl=captureDesignImage();}
+  catch(e){dataUrl=null;}
+  if(!dataUrl){
+    if(win&&!win.closed)win.close();
+    finish();
+    snapshotStatus(anchor,"Picture could not be captured on this browser. "+
+      "<a href='"+waLink()+"' target='_blank' rel='noopener' style='color:#5fd68d;font-weight:800'>"+
+      "Continue to WhatsApp with your design code</a>");
+    return;
+  }
+  var form=new FormData();
+  form.append("image",dataUrlToBlob(dataUrl),designCode()+".jpg");
+  form.append("designCode",designCode());
+  form.append("top",colorById(state.top).name);
+  form.append("bottom",colorById(state.bottom).name);
+  form.append("stripe",colorById(state.stripe).name);
+  form.append("size",state.size);
+  form.append("model",state.model);
+  form.append("skin",skinById(state.skin).name);
+  var controller=("AbortController" in window)?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort();},25000):null;
+  fetch("/api/design-snapshot",{method:"POST",body:form,
+      signal:controller?controller.signal:undefined})
+    .then(function(res){return res.json().then(function(data){
+      if(!res.ok||!data.imageUrl)throw new Error(data.error||"Upload failed");
+      return data;});})
+    .then(function(data){
+      if(timer)clearTimeout(timer);
+      snapshotStatus(anchor,"Design picture saved. Opening WhatsApp…");
+      goWhatsApp(data.imageUrl);
+    })
+    .catch(function(err){
+      if(timer)clearTimeout(timer);
+      if(win&&!win.closed)win.close();
+      finish();
+      snapshotStatus(anchor,"Picture upload failed ("+
+        String(err&&err.message?err.message:err).replace(/</g,"")+
+        "). Your design code still works:<br>"+
+        "<a href='"+dataUrl+"' download='"+designCode()+".jpg' "+
+        "style='color:#e6c87e;font-weight:800'>Download my design picture</a> · "+
+        "<a href='"+waLink()+"' target='_blank' rel='noopener' "+
+        "style='color:#5fd68d;font-weight:800'>Continue to WhatsApp</a>");
+    });
+}
+document.addEventListener("click",function(ev){
+  var anchor=ev.target&&ev.target.closest?ev.target.closest("[data-wa]"):null;
+  if(!anchor)return;
+  ev.preventDefault();
+  orderOnWhatsApp(anchor);
+});
 
 /* ---------------- 3D ---------------- */
 var innerMaterial=null;
@@ -15920,7 +16053,12 @@ function makeViewer(stageEl,modelScene){
   else window.addEventListener("resize",resize);
   resize();
   var viewer={renderer:renderer,scene:scene,camera:camera,controls:controls,dirty:true,stageEl:stageEl,
-                isVisible:function(){return visible;}};
+                isVisible:function(){return visible;},
+                setFrontView:function(){
+                  var dist=frameDistance();
+                  camera.position.set(0,controls.target.y+0.12,dist);
+                  controls.update();
+                }};
   controls.addEventListener("change",function(){viewer.dirty=true;});
   viewers.push(viewer);
   return viewer;
