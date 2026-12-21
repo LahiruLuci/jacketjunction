@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="mt-3 max-w-md text-[#c9c2b4]">The page you are looking for is not here. Your jacket is still waiting.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href="/#shop" className="rounded-full bg-[#d8ab4e] px-7 py-4 font-black uppercase text-black">Shop jackets</Link>
-        <a href="https://wa.me/94776978554" className="rounded-full border border-white/30 px-7 py-4 font-black uppercase">WhatsApp us</a>
+        <a href="https://wa.me/94775527349" className="rounded-full border border-white/30 px-7 py-4 font-black uppercase">WhatsApp us</a>
       </div>
     </main>
   );

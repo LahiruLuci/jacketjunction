@@ -41,7 +41,7 @@ export default function ContactFooterSection() {
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="https://wa.me/94776978554?text=Hi%20Jacket%20Junction!%20I%20want%20to%20order%20a%20jacket." className="rounded-full bg-[#22b45e] px-7 py-4 font-black uppercase text-black transition hover:bg-[#1a9c4f] hover:text-white">Order on WhatsApp</a>
+            <a href="https://wa.me/94775527349?text=Hi%20Jacket%20Junction!%20I%20want%20to%20order%20a%20jacket." className="rounded-full bg-[#22b45e] px-7 py-4 font-black uppercase text-black transition hover:bg-[#1a9c4f] hover:text-white">Order on WhatsApp</a>
             <a href="#shop" className="rounded-full border border-white/30 px-7 py-4 font-black uppercase transition hover:border-[#d8ab4e] hover:text-[#d8ab4e]">Shop jackets first</a>
           </div>
         </div>
@@ -68,9 +68,8 @@ export default function ContactFooterSection() {
         <div className="min-w-0">
           <h4 className="font-[family-name:var(--font-archivo)] text-[13px] font-black uppercase tracking-[0.18em] text-[#d8ab4e]">Contact</h4>
           <ul className="mt-3 space-y-2">
-            <li><a className="font-bold transition hover:text-[#d8ab4e]" href="https://wa.me/94776978554">077 697 8554</a></li>
-            <li><a className="font-bold transition hover:text-[#d8ab4e]" href="https://wa.me/94783183454">078 318 3454</a></li>
-            <li className="text-[#c9c2b4]">WhatsApp or call, both lines.</li>
+            <li><a className="font-bold transition hover:text-[#d8ab4e]" href="https://wa.me/94775527349">077 552 7349</a></li>
+            <li className="text-[#c9c2b4]">WhatsApp or call.</li>
           </ul>
         </div>
         <div className="min-w-0">

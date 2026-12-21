@@ -58,7 +58,7 @@ export default function SizeHelpSection() {
             </div>
 
             <div className="mt-[22px] flex flex-wrap gap-3">
-              <a href={`https://wa.me/94776978554?text=${encodeURIComponent(`Hi Jacket Junction, I think my size is ${sizes[selected]}. Can you help me confirm?`)}`} target="_blank" rel="noopener noreferrer" className="flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#128c4a] px-[22px] py-3 text-[15px] font-extrabold text-white transition active:scale-[0.97] sm:flex-none">Not sure? WhatsApp us</a>
+              <a href={`https://wa.me/94775527349?text=${encodeURIComponent(`Hi Jacket Junction, I think my size is ${sizes[selected]}. Can you help me confirm?`)}`} target="_blank" rel="noopener noreferrer" className="flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#128c4a] px-[22px] py-3 text-[15px] font-extrabold text-white transition active:scale-[0.97] sm:flex-none">Not sure? WhatsApp us</a>
               <a href="/Jacket_Junction_Size_Guide.png" download="Jacket_Junction_Size_Guide.png" className="flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[#b9ab8d] px-[22px] py-3 text-[15px] font-extrabold transition active:scale-[0.97] sm:flex-none">⬇ Download Size Card</a>
             </div>
           </div>

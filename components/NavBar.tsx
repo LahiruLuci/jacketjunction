@@ -45,7 +45,7 @@ export default function NavBar({ prefix = "", onCart }: { prefix?: string; onCar
 
         <div className="flex-1" />
 
-        <a href="https://wa.me/94776978554" aria-label="WhatsApp Jacket Junction"
+        <a href="https://wa.me/94775527349" aria-label="WhatsApp Jacket Junction"
           className="flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#1faa55]/65 bg-[#1faa55]/10 text-[13.5px] font-bold text-[#5fd68d] transition hover:bg-[#1faa55]/20 md:h-[42px] md:w-auto md:px-[15px]">
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-current" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
           <span className="hidden md:inline">WhatsApp</span>
@@ -88,8 +88,7 @@ export default function NavBar({ prefix = "", onCart }: { prefix?: string; onCar
             </a>
           ))}
           <div className="mt-4 flex gap-3">
-            <a href="https://wa.me/94776978554" className="min-w-[130px] flex-1 rounded-[13px] bg-[#1faa55] py-3 text-center text-[13.5px] font-bold text-white">077 697 8554</a>
-            <a href="https://wa.me/94783183454" className="min-w-[130px] flex-1 rounded-[13px] bg-[#1faa55] py-3 text-center text-[13.5px] font-bold text-white">078 318 3454</a>
+            <a href="https://wa.me/94775527349" className="min-w-[130px] flex-1 rounded-[13px] bg-[#1faa55] py-3 text-center text-[13.5px] font-bold text-white">077 552 7349</a>
           </div>
         </div>
       )}
@@ -98,7 +97,7 @@ export default function NavBar({ prefix = "", onCart }: { prefix?: string; onCar
         <BottomItem label="Shop" href={`${prefix}#shop`} active={active === "Shop"} onClick={() => setActive("Shop")} icon={<path d="M6 8h15l-1.5 9h-12zM6 8L5 3H2M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />} />
         <BottomItem label="Sizes" href={`${prefix}#sizes`} active={active === "Sizes"} onClick={() => setActive("Sizes")} icon={<path d="M3 17L17 3l4 4L7 21H3v-4Zm4-1l2 2m1-5 2 2m1-5 2 2" />} />
         <BottomItem label="Cart" href={cartHref} badge={cart.count} onClick={onCart} icon={<path d="M3 4h2l2.4 12.2a1.8 1.8 0 0 0 1.8 1.5h8.9a1.8 1.8 0 0 0 1.8-1.4L21 8H6m3 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />} />
-        <BottomItem label="WhatsApp" href="https://wa.me/94776978554" icon={<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm-3.5 5.5c.2-.5.9-.5 1.1 0l.7 1.6c.1.3 0 .6-.2.8l-.5.5a6.5 6.5 0 0 0 2.9 2.9l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.5.2.5.9 0 1.1-2.9 1.4-8.3-4-6.9-6.9Z" />} />
+        <BottomItem label="WhatsApp" href="https://wa.me/94775527349" icon={<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm-3.5 5.5c.2-.5.9-.5 1.1 0l.7 1.6c.1.3 0 .6-.2.8l-.5.5a6.5 6.5 0 0 0 2.9 2.9l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.5.2.5.9 0 1.1-2.9 1.4-8.3-4-6.9-6.9Z" />} />
         <BottomItem label="Menu" active={menuOpen} onClick={() => setMenuOpen((open) => !open)} icon={<path d="M4 7h16M4 12h16M4 17h16" />} />
       </nav>
     </>

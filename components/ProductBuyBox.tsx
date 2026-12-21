@@ -150,7 +150,7 @@ export default function ProductBuyBox({ product }: { product: ProductData }) {
               Add to Cart
             </button>
             <a
-              href={`https://wa.me/94776978554?text=${encodeURIComponent(`Hi Jacket Junction, I want the ${product.colour} Premium Rider Jacket, size ${size}, quantity ${quantity}`)}`}
+              href={`https://wa.me/94775527349?text=${encodeURIComponent(`Hi Jacket Junction, I want the ${product.colour} Premium Rider Jacket, size ${size}, quantity ${quantity}`)}`}
               className="mt-3 block w-full rounded-full border border-black/20 bg-white py-4 text-center font-black transition hover:border-black"
             >
               Order on WhatsApp

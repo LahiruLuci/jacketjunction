@@ -11,7 +11,7 @@ export default async function OrderSuccessPage({ searchParams }: { searchParams:
         <h1 className="mt-6 font-[family-name:var(--font-archivo)] text-3xl font-black uppercase sm:text-4xl">Order placed</h1>
         <p className="mt-3 text-black/65">Thank you. We will call or WhatsApp you to confirm. Pay cash when your jacket arrives.</p>
         {order && <p className="mt-5 rounded-2xl bg-[#f6f3ec] p-4 font-black">Order {order}{total ? ` · Rs. ${Number(total).toLocaleString("en-LK")}` : ""}</p>}
-        <a href={`https://wa.me/94776978554?text=${encodeURIComponent(`Hi Jacket Junction, I placed order ${order ?? ""} on the website.`)}`} className="mt-6 block rounded-full bg-black py-4 font-black uppercase text-white">Confirm on WhatsApp</a>
+        <a href={`https://wa.me/94775527349?text=${encodeURIComponent(`Hi Jacket Junction, I placed order ${order ?? ""} on the website.`)}`} className="mt-6 block rounded-full bg-black py-4 font-black uppercase text-white">Confirm on WhatsApp</a>
         <Link href="/#shop" className="mt-3 block rounded-full border border-black/20 py-4 font-black">Continue Shopping</Link>
       </div>
     </main>

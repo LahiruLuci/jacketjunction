@@ -138,7 +138,7 @@ async function main() {
 
   const settings: Record<string, unknown> = {
     shop_name: "Jacket Junction",
-    whatsapp_numbers: ["94776978554", "94783183454"],
+    whatsapp_numbers: ["94775527349"],
     payment_method: "cod",
     delivery_note: "Island-wide delivery in 3 days. Cash on Delivery.",
   };
