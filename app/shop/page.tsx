@@ -28,7 +28,7 @@ export default async function ShopPage() {
           <p className="mx-auto mt-3 max-w-md text-[#c9c2b4]">Check the size guide, or WhatsApp us and we will help you choose.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/#sizes" className="rounded-full bg-[#e6c87e] px-7 py-3.5 font-black uppercase text-black">Size guide</Link>
-            <a href="https://wa.me/94776978554" className="rounded-full bg-[#1faa55] px-7 py-3.5 font-black uppercase text-white">WhatsApp us</a>
+            <a href="https://wa.me/94775527349" className="rounded-full bg-[#1faa55] px-7 py-3.5 font-black uppercase text-white">WhatsApp us</a>
           </div>
         </div>
       </div>

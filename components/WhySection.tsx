@@ -83,7 +83,7 @@ export default function WhySection() {
 
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-12 sm:px-8">
         <p className="font-[family-name:var(--font-archivo)] text-2xl font-black sm:text-3xl">Three colours. Sizes S–XXL. <span className="text-[#c6a15b]">One price: Rs. 2,950.</span></p>
-        <a href="https://wa.me/94776978554?text=Hi%20Jacket%20Junction%2C%20I%20want%20to%20order%20a%20jacket" className="w-full rounded-full bg-[#c6a15b] px-7 py-4 text-center font-black uppercase text-black transition hover:bg-white sm:w-auto">Order on WhatsApp</a>
+        <a href="https://wa.me/94775527349?text=Hi%20Jacket%20Junction%2C%20I%20want%20to%20order%20a%20jacket" className="w-full rounded-full bg-[#c6a15b] px-7 py-4 text-center font-black uppercase text-black transition hover:bg-white sm:w-auto">Order on WhatsApp</a>
       </div>
     </section>
   );

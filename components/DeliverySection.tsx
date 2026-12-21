@@ -47,7 +47,7 @@ export default function DeliverySection() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#shop" className="flex-1 whitespace-nowrap rounded-full bg-black px-7 py-4 text-center font-black uppercase text-white transition hover:bg-[#c9a35c] hover:text-black sm:flex-none">Shop jackets</a>
-            <a href="https://wa.me/94776978554?text=Hi%20Jacket%20Junction%2C%20I%20want%20to%20order%20a%20jacket%20with%20Cash%20on%20Delivery" className="flex-1 whitespace-nowrap rounded-full bg-[#25a55f] px-7 py-4 text-center font-black uppercase text-white transition hover:bg-black sm:flex-none">Order on WhatsApp</a>
+            <a href="https://wa.me/94775527349?text=Hi%20Jacket%20Junction%2C%20I%20want%20to%20order%20a%20jacket%20with%20Cash%20on%20Delivery" className="flex-1 whitespace-nowrap rounded-full bg-[#25a55f] px-7 py-4 text-center font-black uppercase text-white transition hover:bg-black sm:flex-none">Order on WhatsApp</a>
           </div>
         </div>
 

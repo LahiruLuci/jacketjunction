@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const steps = [
   { title: "Choose colour + size", body: "Three colours — Olive, Red + Grey, Blue + Black. Five sizes, S to XXL. One price for every jacket: Rs. 2,950.", tag: "3 colours · S–XXL · Rs. 2,950" },
-  { title: "Order your way", body: "Checkout on this website, or send one WhatsApp message to 077 697 8554 with your colour, size, name and address.", tag: "Website or WhatsApp" },
+  { title: "Order your way", body: "Checkout on this website, or send one WhatsApp message to 077 552 7349 with your colour, size, name and address.", tag: "Website or WhatsApp" },
   { title: "We confirm + deliver", body: "We confirm your order first, then your jacket travels to you — anywhere in Sri Lanka, in 3 days, for Rs. 400.", tag: "Island-wide · 3 days · Rs. 400" },
   { title: "Pay cash at your door", body: "Nothing to pay in advance. When your jacket is in your hands, pay Rs. 3,350 in cash. That is the whole order.", tag: "Cash on Delivery · Rs. 3,350 total" },
 ];
@@ -133,7 +133,7 @@ export default function HowToOrderSection() {
           </div>
           <div className="flex w-full flex-wrap gap-3 sm:w-auto">
             <a href="#shop" className="flex-1 whitespace-nowrap rounded-full bg-[#c6a15b] px-7 py-4 text-center font-black uppercase text-black transition hover:bg-white sm:flex-none">Shop jackets</a>
-            <a href="https://wa.me/94776978554?text=Hi%20Jacket%20Junction%2C%20I%20want%20to%20order%20a%20jacket" className="flex-1 whitespace-nowrap rounded-full bg-[#25d366] px-7 py-4 text-center font-black uppercase text-black transition hover:bg-white sm:flex-none">Order on WhatsApp</a>
+            <a href="https://wa.me/94775527349?text=Hi%20Jacket%20Junction%2C%20I%20want%20to%20order%20a%20jacket" className="flex-1 whitespace-nowrap rounded-full bg-[#25d366] px-7 py-4 text-center font-black uppercase text-black transition hover:bg-white sm:flex-none">Order on WhatsApp</a>
           </div>
         </div>
       </div>

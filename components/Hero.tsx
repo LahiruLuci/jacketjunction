@@ -128,7 +128,7 @@ export default function Hero() {
           <div className="flex items-center gap-3">
             <a href="#shop" className="rounded-full bg-[#c6a15b] px-6 py-3 text-sm font-black text-black transition hover:bg-[#d8b878]">Shop Now</a>
             <a
-              href={`https://wa.me/94776978554?text=${encodeURIComponent(`Hi Jacket Junction, I want the ${slide.colour} jacket`)}`}
+              href={`https://wa.me/94775527349?text=${encodeURIComponent(`Hi Jacket Junction, I want the ${slide.colour} jacket`)}`}
               className="rounded-full border border-white/30 bg-black/40 px-6 py-3 text-sm font-bold backdrop-blur transition hover:border-white"
             >
               WhatsApp Order
