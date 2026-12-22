@@ -42,7 +42,7 @@ function absolute(url: string) {
 }
 
 function productTitle(product: SeoProduct) {
-  if (product.seoTitle?.trim()) return product.seoTitle.trim();
+  if (product.seoTitle?.trim()) return product.seoTitle.trim().replace(/\s*\|\s*Jacket Junction\s*$/i, "");
   const colour = product.colour ? `${product.colour} ` : "";
   return `${colour}${product.name} — Rs. ${product.priceLkr.toLocaleString("en-LK")}`;
 }
