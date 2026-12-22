@@ -1,7 +1,12 @@
 import { notFound } from "next/navigation";
+import { unstable_cache } from "next/cache";
 import ProductBuyBox, { type ProductData } from "@/components/ProductBuyBox";
 
-const fallback: Record<string, ProductData> = {
+const SITE = "https://www.jacketjunction.store";
+
+type SeoProduct = ProductData & { description?: string; sku?: string; seoTitle?: string };
+
+const fallback: Record<string, SeoProduct> = {
   "olive-green-premium-rider-jacket": {
     slug: "olive-green-premium-rider-jacket", name: "Premium Rider Jacket", colour: "Olive Green", priceLkr: 2950,
     sizes: ["S", "M", "L", "XL", "XXL"], stock: 50,
@@ -32,20 +37,52 @@ const fallback: Record<string, ProductData> = {
 
 export const instant = false;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const product = fallback[slug];
-  if (!product) return {};
-  const title = `${product.colour} Premium Rider Jacket — Rs. 2,950`;
-  const description = `${product.colour} waterproof rider jacket with quilted inside. Sizes S-XXL, Rs. 2,950, Cash on Delivery island-wide in 3 days.`;
-  return { title, description, openGraph: { title, description, images: [product.images[0].url] } };
+function absolute(url: string) {
+  return url.startsWith("http") ? url : `${SITE}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
-export function generateStaticParams() {
+function productTitle(product: SeoProduct) {
+  if (product.seoTitle?.trim()) return product.seoTitle.trim();
+  const colour = product.colour ? `${product.colour} ` : "";
+  return `${colour}${product.name} — Rs. ${product.priceLkr.toLocaleString("en-LK")}`;
+}
+
+function productDescription(product: SeoProduct) {
+  const own = product.description?.trim();
+  if (own) return own.length > 160 ? `${own.slice(0, 157).trimEnd()}…` : own;
+  const colour = product.colour ? `${product.colour} ` : "";
+  const sizes = product.sizes.length ? `Sizes ${product.sizes[0]}-${product.sizes[product.sizes.length - 1]}, ` : "";
+  return `${colour}waterproof rider jacket with quilted inside. ${sizes}Rs. ${product.priceLkr.toLocaleString("en-LK")}, Cash on Delivery island-wide in 3 days.`;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = await getProduct(slug);
+  if (!product) return {};
+  const title = productTitle(product);
+  const description = productDescription(product);
+  const url = `${SITE}/product/${product.slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website" as const, title, description, url, images: product.images.map((image) => absolute(image.url)) },
+  };
+}
+
+export async function generateStaticParams() {
+  try {
+    const { db } = await import("@/lib/db");
+    const products = await db.product.findMany({ where: { status: "active" }, select: { slug: true } });
+    if (products.length > 0) return products.map((product: (typeof products)[number]) => ({ slug: product.slug }));
+  } catch {
+    // Database unavailable at build: prerender the known jackets;
+    // other slugs still render on demand (dynamicParams default).
+  }
   return Object.keys(fallback).map((slug) => ({ slug }));
 }
 
-async function getProduct(slug: string): Promise<ProductData | null> {
+async function fetchProduct(slug: string): Promise<SeoProduct | null> {
   try {
     const { db } = await import("@/lib/db");
     const product = await db.product.findUnique({
@@ -57,30 +94,68 @@ async function getProduct(slug: string): Promise<ProductData | null> {
     });
     if (!product || product.status !== "active") return fallback[slug] ?? null;
     const sizeOrder = ["S", "M", "L", "XL", "XXL"];
+    const variants = [...product.variants].sort(
+      (a: (typeof product.variants)[number], b: (typeof product.variants)[number]) =>
+        sizeOrder.indexOf(a.size) - sizeOrder.indexOf(b.size),
+    );
     return {
       slug: product.slug,
       name: product.name,
-      colour: product.subtitle ?? "",
-      priceLkr: product.variants[0]?.priceLkr ?? 2950,
-      sizes: product.variants.map((variant: (typeof product.variants)[number]) => variant.size).sort((a: string, b: string) => sizeOrder.indexOf(a) - sizeOrder.indexOf(b)),
-      stock: product.variants.reduce((sum: number, variant: (typeof product.variants)[number]) => sum + variant.stockQuantity, 0),
+      colour: product.subtitle ?? variants[0]?.colour ?? "",
+      priceLkr: variants[0]?.priceLkr ?? 2950,
+      sizes: variants.map((variant: (typeof variants)[number]) => variant.size),
+      stock: variants.reduce((sum: number, variant: (typeof variants)[number]) => sum + variant.stockQuantity, 0),
       images: product.images.map((image: (typeof product.images)[number]) => ({
         url: image.url,
         alt: image.altText,
         label: image.viewType.charAt(0).toUpperCase() + image.viewType.slice(1),
       })),
+      description: product.seoDescription ?? product.description ?? undefined,
+      seoTitle: product.seoTitle ?? undefined,
+      sku: variants[0]?.sku,
     };
   } catch {
     return fallback[slug] ?? null;
   }
 }
 
+// Cache product data for 60 seconds like the shop cards, so product
+// pages (especially jackets added in admin) are not waiting on a live
+// Supabase query for every visitor. Admin add/edit revalidates the
+// "product-cards" tag and the product path, so changes show at once.
+// Checkout still checks live stock in its own transaction.
+const getProduct = unstable_cache(fetchProduct, ["jacket-junction-product"], {
+  revalidate: 60,
+  tags: ["product-cards"],
+});
+
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) notFound();
+  const url = `${SITE}/product/${product.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${product.colour ? `${product.colour} ` : ""}${product.name}`,
+    description: productDescription(product),
+    image: product.images.map((image) => absolute(image.url)),
+    ...(product.sku ? { sku: product.sku } : {}),
+    ...(product.colour ? { color: product.colour } : {}),
+    brand: { "@type": "Brand", name: "Jacket Junction" },
+    offers: {
+      "@type": "Offer",
+      url,
+      priceCurrency: "LKR",
+      price: product.priceLkr,
+      availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "Jacket Junction", url: SITE },
+    },
+  };
   return (
     <main className="flex-1 bg-[#f6f3ec]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ProductBuyBox product={product} />
     </main>
   );
