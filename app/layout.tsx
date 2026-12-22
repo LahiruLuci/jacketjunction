@@ -14,10 +14,35 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Jacket Junction", title: "Jacket Junction | Premium Rider Jackets Sri Lanka", description: "Rs. 2,950 rider jackets. Cash on Delivery, island-wide in 3 days.", images: ["/images/products/olive-green-jacket/front.webp"] },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.jacketjunction.store/#organization",
+      name: "Jacket Junction",
+      url: "https://www.jacketjunction.store",
+      logo: "https://www.jacketjunction.store/images/products/olive-green-jacket/front.webp",
+      telephone: "+94775527349",
+      address: { "@type": "PostalAddress", addressLocality: "Maho", addressCountry: "LK" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.jacketjunction.store/#website",
+      name: "Jacket Junction",
+      url: "https://www.jacketjunction.store",
+      publisher: { "@id": "https://www.jacketjunction.store/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col"><CartProvider><RouteProgress />{children}</CartProvider></body>
+      <body className="min-h-full flex flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <CartProvider><RouteProgress />{children}</CartProvider>
+      </body>
     </html>
   );
 }

@@ -7,6 +7,7 @@ export const instant = false;
 export const metadata = {
   title: "Shop All Rider Jackets — Rs. 2,950",
   description: "Every Jacket Junction colour and variant. Waterproof, quilted inside, sizes S-XXL, Cash on Delivery island-wide in 3 days.",
+  alternates: { canonical: "https://www.jacketjunction.store/shop" },
 };
 
 export default async function ShopPage() {
