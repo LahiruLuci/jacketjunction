@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
+import CollectionGallery from "@/components/collection/CollectionGallery";
 
 export type Card = {
   slug: string;
@@ -58,28 +59,27 @@ export const getCards = unstable_cache(fetchCards, ["jacket-junction-product-car
 
 export function ShopSectionSkeleton() {
   return (
-    <section id="shop" className="bg-[#f6f3ec] text-[#111111]" aria-busy="true" aria-label="Loading jackets">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-        <p className="text-xs font-black uppercase tracking-[0.35em] text-[#8a6d35]">Shop Jackets</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-[family-name:var(--font-archivo)] text-4xl font-black uppercase leading-none sm:text-6xl">
-            Choose your<br />colour<span className="text-[#c6a15b]">.</span>
+    <section id="shop" className="bg-[#080909] text-[#f5f2eb]" aria-busy="true" aria-label="Loading jackets">
+      <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-24">
+        <p className="text-xs font-bold uppercase tracking-[0.38em] text-[#d4af68]">The Collection</p>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-archivo)] text-5xl font-black uppercase leading-[0.96] sm:text-7xl">
+            Find Your<br /><span className="text-[#d4af68]">Ride.</span>
           </h2>
-          <p className="max-w-sm text-black/65">Waterproof outside, quilted inside. Cash on Delivery, island-wide in 3 days.</p>
+          <p className="max-w-sm text-[#a5a7aa]">Explore our signature rider jackets and find the colour that suits your ride.</p>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
           {[0, 1, 2].map((index) => (
-            <div key={index} className="animate-pulse overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5" style={{ animationDelay: `${index * 150}ms` }}>
-              <div className="aspect-square bg-black/10" />
-              <div className="space-y-3 p-5">
-                <div className="h-3 w-1/3 rounded bg-black/10" />
-                <div className="h-6 w-3/4 rounded bg-black/10" />
-                <div className="h-8 w-1/2 rounded bg-black/10" />
+            <div key={index} className="animate-pulse overflow-hidden rounded-md border border-white/10 bg-[#191b1d]" style={{ animationDelay: `${index * 150}ms` }}>
+              <div className="aspect-[4/5] bg-[radial-gradient(58%_44%_at_50%_30%,rgba(255,229,183,0.14),transparent_70%)] bg-[#101112]" />
+              <div className="space-y-3 border-t border-white/10 p-5">
+                <div className="h-3 w-1/3 rounded bg-white/10" />
+                <div className="h-6 w-3/4 rounded bg-white/10" />
+                <div className="h-8 w-1/2 rounded bg-white/10" />
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm font-bold text-black/55">Loading jackets…</p>
       </div>
     </section>
   );
@@ -113,29 +113,5 @@ export function ProductCards({ cards, dense = false }: { cards: Card[]; dense?: 
 
 export default async function ShopSection() {
   const cards = (await getCards()).slice(0, 3);
-  return (
-    <section id="shop" className="bg-[#f6f3ec] text-[#111111]">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-        <p className="text-xs font-black uppercase tracking-[0.35em] text-[#8a6d35]">Shop Jackets</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-[family-name:var(--font-archivo)] text-4xl font-black uppercase leading-none sm:text-6xl">
-            Choose your<br />colour<span className="text-[#c6a15b]">.</span>
-          </h2>
-          <p className="max-w-sm text-black/65">Waterproof outside, quilted inside. Cash on Delivery, island-wide in 3 days.</p>
-        </div>
-
-        <ProductCards cards={cards} />
-        <div className="mt-10 text-center">
-          <Link href="/shop" className="inline-flex items-center gap-3 rounded-full bg-black px-9 py-4 font-[family-name:var(--font-archivo)] font-black uppercase text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#c6a15b] hover:text-black">
-            Shop more jackets <span aria-hidden>→</span>
-          </Link>
-          <p className="mt-3 text-sm font-bold text-black/55">See every colour and variant</p>
-          <Link href="/design-your-jacket" className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-black px-9 py-4 font-[family-name:var(--font-archivo)] font-black uppercase text-black transition hover:-translate-y-0.5 hover:bg-black hover:text-[#e6c87e]">
-            Design your jacket in 3D <span aria-hidden>→</span>
-          </Link>
-          <p className="mt-3 text-sm font-bold text-black/55">Pick your own top, bottom and stripe colours</p>
-        </div>
-      </div>
-    </section>
-  );
+  return <CollectionGallery cards={cards} />;
 }
