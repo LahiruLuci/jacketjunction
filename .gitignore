@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# Phase 01 showroom backgrounds: generated from assets/showroom/*.b64
+# by scripts/decode-showroom-images.mjs (predev/prebuild)
+/public/images/showroom/*.webp

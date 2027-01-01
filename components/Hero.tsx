@@ -1,164 +1,378 @@
 "use client";
-import { useCart } from "@/lib/cart";
-import NavBar from "@/components/NavBar";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import NavBar from "@/components/NavBar";
+import styles from "./hero/Hero.module.css";
 
-const slides = [
+/**
+ * Phase 01 — Premium Interactive Showroom Hero.
+ *
+ * Frontend visual redesign only. Product data below mirrors the three
+ * products the website already supports (see ShopSection fallback cards
+ * and app/product/[slug]); prices, WhatsApp number/message format,
+ * anchors and destinations are the existing ones, unchanged.
+ *
+ * No accurate jacket GLB exists in the repo (only human models for the
+ * separate customizer), so this is a layered 2.5D showroom built from
+ * the real product photography — no fake 360 rotation.
+ */
+
+type JacketView = { id: string; label: string; image: string; alt: string };
+
+type FeaturedJacket = {
+  id: string;
+  slug: string;
+  colour: string;
+  swatch: string;
+  glow: string;
+  views: JacketView[];
+};
+
+const jackets: FeaturedJacket[] = [
   {
     id: "olive",
+    slug: "olive-green-premium-rider-jacket",
     colour: "Olive Green",
-    line1: "OWN THE",
-    line2: "ROAD",
-    description: "Waterproof outside. Quilted warm inside. Pockets for everything you carry.",
-    image: "/images/products/olive-green-jacket/front-cutout.webp",
-    alt: "Premium Rider Jacket in olive green, front view",
-    glow: "rgba(100,107,63,0.50)",
-    dot: "#646b3f",
+    swatch: "linear-gradient(135deg, #6b7247 0 62%, #2e3320 62% 100%)",
+    glow: "rgba(139, 148, 92, 0.34)",
+    views: [
+      {
+        id: "front",
+        label: "Front",
+        image: "/images/products/olive-green-jacket/front-cutout.webp",
+        alt: "Premium Rider Jacket in olive green, front view",
+      },
+      {
+        id: "side",
+        label: "Side",
+        image: "/images/products/olive-green-jacket/side.webp",
+        alt: "Premium Rider Jacket in olive green, side view",
+      },
+      {
+        id: "back",
+        label: "Back",
+        image: "/images/products/olive-green-jacket/back.webp",
+        alt: "Premium Rider Jacket in olive green, back view",
+      },
+      {
+        id: "inside",
+        label: "Inside",
+        image: "/images/products/olive-green-jacket/inside.webp",
+        alt: "Premium Rider Jacket in olive green, quilted inside view",
+      },
+    ],
   },
   {
     id: "red",
+    slug: "red-grey-premium-rider-jacket",
     colour: "Red + Slate Grey",
-    line1: "BE SEEN",
-    line2: "ALWAYS",
-    description: "Bold colour. Reflective stripe. Ride with confidence, day and night.",
-    image: "/images/products/red-grey-jacket/front-cutout.webp",
-    alt: "Rider jacket in red and slate grey, front view",
-    glow: "rgba(190,30,45,0.45)",
-    dot: "#c81e2b",
+    swatch: "linear-gradient(135deg, #c81e2b 0 50%, #43586b 50% 100%)",
+    glow: "rgba(190, 44, 58, 0.30)",
+    views: [
+      {
+        id: "front",
+        label: "Front",
+        image: "/images/products/red-grey-jacket/front-cutout.webp",
+        alt: "Premium Rider Jacket in red and slate grey, front view",
+      },
+      {
+        id: "back",
+        label: "Back",
+        image: "/images/products/red-grey-jacket/back.webp",
+        alt: "Premium Rider Jacket in red and slate grey, back view",
+      },
+    ],
   },
   {
     id: "blue",
+    slug: "blue-black-premium-rider-jacket",
     colour: "Blue + Black",
-    line1: "CHASE THE",
-    line2: "SKY",
-    description: "Fresh colour. Quilted warm inside. Pockets for every ride.",
-    image: "/images/products/blue-black-jacket/front-cutout.webp",
-    alt: "Rider jacket in blue and black, front view",
-    glow: "rgba(0,140,220,0.40)",
-    dot: "#0090dc",
+    swatch: "linear-gradient(135deg, #0d8fd6 0 50%, #15181b 50% 100%)",
+    glow: "rgba(35, 130, 190, 0.30)",
+    views: [
+      {
+        id: "front",
+        label: "Front",
+        image: "/images/products/blue-black-jacket/front-cutout.webp",
+        alt: "Premium Rider Jacket in blue and black, front view",
+      },
+      {
+        id: "back",
+        label: "Back",
+        image: "/images/products/blue-black-jacket/back.webp",
+        alt: "Premium Rider Jacket in blue and black, back view",
+      },
+    ],
   },
 ];
 
+const pad = (value: number) => String(value).padStart(2, "0");
+
 export default function Hero() {
-  const cart = useCart();
   const [index, setIndex] = useState(0);
-  const touchX = useRef<number | null>(null);
-  const slide = slides[index];
+  const [viewId, setViewId] = useState("front");
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const parallaxFrame = useRef<number | null>(null);
 
-  useEffect(() => {
+  const jacket = jackets[index];
+  const view = jacket.views.find((item) => item.id === viewId) ?? jacket.views[0];
+
+  const selectJacket = useCallback((next: number) => {
+    setIndex(((next % jackets.length) + jackets.length) % jackets.length);
+    setViewId("front");
+  }, []);
+
+  /* Subtle desktop camera parallax. Fine pointers only, and never when
+     the customer prefers reduced motion. Movement is written to CSS
+     variables; each layer multiplies them by a different amount. */
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    const section = sectionRef.current;
+    if (!section || event.pointerType !== "mouse") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(
-      () => setIndex((current) => (current + 1) % slides.length),
-      4000,
-    );
-    return () => clearInterval(timer);
-  }, [index]);
+    const rect = section.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    if (parallaxFrame.current !== null) return;
+    parallaxFrame.current = window.requestAnimationFrame(() => {
+      section.style.setProperty("--mx", x.toFixed(3));
+      section.style.setProperty("--my", y.toFixed(3));
+      parallaxFrame.current = null;
+    });
+  };
 
-  const go = (next: number) =>
-    setIndex(((next % slides.length) + slides.length) % slides.length);
+  const resetParallax = () => {
+    const section = sectionRef.current;
+    if (!section) return;
+    section.style.setProperty("--mx", "0");
+    section.style.setProperty("--my", "0");
+  };
+
+  /* Horizontal swipe changes colour; vertical scrolling stays natural
+     (touch-action: pan-y on the stage, and we only act on clearly
+     horizontal gestures). */
+  const handleStagePointerDown = (event: React.PointerEvent) => {
+    pointerStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleStagePointerUp = (event: React.PointerEvent) => {
+    const start = pointerStart.current;
+    pointerStart.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      selectJacket(index + (dx < 0 ? 1 : -1));
+    }
+  };
+
+  const handleControlsKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      selectJacket(index + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      selectJacket(index - 1);
+    }
+  };
+
+  const whatsappHref = `https://wa.me/94775527349?text=${encodeURIComponent(
+    `Hi Jacket Junction, I want the ${jacket.colour} jacket`,
+  )}`;
 
   return (
     <>
       <NavBar />
-    <section
-      className="relative flex min-h-svh flex-col overflow-hidden pt-16 sm:pt-20 bg-[#0b0b0c] text-[#f6f3ec]"
-      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
-      onTouchEnd={(event) => {
-        if (touchX.current !== null) {
-          const delta = event.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
-        }
-        touchX.current = null;
-      }}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0 transition-all duration-1000"
-        style={{ background: `radial-gradient(circle at 50% 55%, ${slide.glow}, transparent 45%), linear-gradient(180deg,#101114 0%,#0b0b0c 100%)` }}
-      />
-
-
-      <div className="relative mx-auto w-full max-w-[1500px] flex-1 px-5 sm:px-8">
-        <h1
-          key={slide.id}
-          className="hero-headline relative z-0 pt-[2svh] text-center font-[family-name:var(--font-archivo)] text-[clamp(3rem,9.5vw,9rem)] font-black uppercase leading-[0.95] tracking-tight"
-        >
-          <span className="block">{slide.line1}</span>
-          <span className="block">
-            <span className="hero-last-word">{slide.line2}</span>
-            <span className="ml-3 inline-block h-[0.16em] w-[0.16em] bg-[#c6a15b] align-baseline" aria-hidden />
-          </span>
-        </h1>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto aspect-[0.92] w-[min(96vw,calc(62svh*0.92),680px)]">
-          {slides.map((item, itemIndex) => (
-            <Image
-              key={item.id}
-              src={item.image}
-              alt={item.alt}
-              fill
-              priority={itemIndex === 0}
-              sizes="(max-width: 1024px) 96vw, 680px"
-              className={`hero-jacket object-contain object-bottom drop-shadow-[0_35px_45px_rgba(0,0,0,0.65)] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                itemIndex === index ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-95 opacity-0"
-              }`}
+      <section
+        ref={sectionRef}
+        className={styles.hero}
+        aria-label="Jacket Junction premium rider jackets"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetParallax}
+      >
+        <div className={styles.bgWrap} aria-hidden>
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcSet="/images/showroom/showroom-mobile.webp"
             />
-          ))}
+            <source
+              media="(max-width: 1023px)"
+              srcSet="/images/showroom/showroom-tablet.webp"
+            />
+            {/* Art-directed responsive showroom background; <picture> lets
+                the browser download only the matching variant. */}
+            <img
+              src="/images/showroom/showroom-desktop.webp"
+              alt=""
+              className={styles.bgImage}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className={styles.bgShade} />
         </div>
 
-        <div key={`${slide.id}-copy`} className="hero-copy absolute inset-x-0 bottom-[21svh] z-20 mx-auto max-w-[300px] text-center sm:inset-x-auto sm:bottom-[16svh] sm:left-8 sm:mx-0 sm:max-w-[240px] sm:text-left">
-          <p className="flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.25em] sm:justify-start sm:text-sm" style={{ color: slide.dot === "#646b3f" ? "#a8b06a" : slide.dot }}>
-            <span className="h-px w-8 bg-current" aria-hidden />
-            {slide.colour}
-          </p>
-          <p className="mt-3 hidden text-white/75 sm:block">{slide.description}</p>
-        </div>
+        <div className={styles.inner}>
+          <div className={styles.intro}>
+            <p className={styles.eyebrow}>
+              Jacket Junction <span aria-hidden>/</span> Sri Lanka
+            </p>
+            <h1 className={styles.headline}>
+              <span className={styles.headlineLine}>Own the</span>
+              <span className={`${styles.headlineLine} ${styles.headlineGold}`}>
+                Road.
+              </span>
+            </h1>
+            <p className={styles.description}>
+              Premium rider jackets made for Sri Lankan roads.
+            </p>
+          </div>
 
-        <div className="absolute bottom-[24svh] right-3 z-20 grid h-20 w-20 sm:bottom-[15svh] sm:right-10 sm:h-36 sm:w-36 rotate-[-8deg] place-items-center rounded-full bg-[#c6a15b] text-center text-black shadow-2xl sm:right-10 sm:h-36 sm:w-36">
-          <p className="leading-tight">
-            <span className="block text-[10px] font-black uppercase tracking-[0.25em]">From</span>
-            <span className="block font-[family-name:var(--font-archivo)] text-sm font-black sm:text-2xl">Rs. 2,950</span>
-            <span className="block text-[10px] font-black uppercase tracking-[0.2em]">S – XXL</span>
-          </p>
-        </div>
+          <div
+            className={styles.stage}
+            onPointerDown={handleStagePointerDown}
+            onPointerUp={handleStagePointerUp}
+            onPointerCancel={() => {
+              pointerStart.current = null;
+            }}
+          >
+            <div
+              className={styles.glow}
+              aria-hidden
+              style={{ background: `radial-gradient(closest-side, ${jacket.glow}, transparent)` }}
+            />
+            <div className={styles.jacketParallax}>
+              <div className={styles.jacketWrap}>
+                <Image
+                  key={`${jacket.id}-${view.id}`}
+                  src={view.image}
+                  alt={view.alt}
+                  fill
+                  preload={index === 0 && view.id === "front"}
+                  fetchPriority={index === 0 && view.id === "front" ? "high" : "auto"}
+                  sizes="(max-width: 767px) 92vw, (max-width: 1023px) 62vw, 44vw"
+                  className={styles.jacketImage}
+                  draggable={false}
+                />
+                <div className={styles.contactShadow} aria-hidden />
+              </div>
+            </div>
 
-        <div className="absolute inset-x-0 bottom-5 z-20 flex flex-col items-center gap-3">
-          <div className="flex items-center gap-3">
-            <a href="#shop" className="rounded-full bg-[#c6a15b] px-6 py-3 text-sm font-black text-black transition hover:bg-[#d8b878]">Shop Now</a>
-            <a
-              href={`https://wa.me/94775527349?text=${encodeURIComponent(`Hi Jacket Junction, I want the ${slide.colour} jacket`)}`}
-              className="rounded-full border border-white/30 bg-black/40 px-6 py-3 text-sm font-bold backdrop-blur transition hover:border-white"
+            <div className={styles.stageMeta}>
+              <p className={styles.productIndex} aria-hidden>
+                {pad(index + 1)} <span>/ {pad(jackets.length)}</span>
+              </p>
+              <div>
+                <p className={styles.productName}>{jacket.colour}</p>
+                <p className={styles.productKind}>
+                  <span className={styles.kindLabel}>Premium Rider Jacket</span>
+                  <span className={styles.mobilePrice}>Rs. 2,950</span>
+                </p>
+              </div>
+              <a className={styles.viewJacket} href={`/product/${jacket.slug}`}>
+                View jacket <span aria-hidden>→</span>
+              </a>
+            </div>
+
+            <div
+              className={styles.controls}
+              onKeyDown={handleControlsKeyDown}
             >
-              WhatsApp Order
+              <button
+                type="button"
+                className={styles.arrowButton}
+                aria-label="Previous jacket colour"
+                onClick={() => selectJacket(index - 1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+
+              <div className={styles.swatches} id="colours" role="group" aria-label="Choose jacket colour">
+                {jackets.map((item, itemIndex) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.swatchButton}
+                    aria-label={`Show ${item.colour} jacket`}
+                    aria-pressed={itemIndex === index}
+                    onClick={() => selectJacket(itemIndex)}
+                  >
+                    <span
+                      className={styles.swatch}
+                      style={{ background: item.swatch }}
+                      aria-hidden
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className={styles.arrowButton}
+                aria-label="Next jacket colour"
+                onClick={() => selectJacket(index + 1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <div className={styles.viewSwitch} role="group" aria-label="Jacket view">
+                {jacket.views.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.viewButton}
+                    aria-pressed={item.id === view.id}
+                    onClick={() => setViewId(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <p className={styles.srOnly} aria-live="polite">
+              {jacket.colour} Premium Rider Jacket, Rs. 2,950
+            </p>
+          </div>
+
+          <div className={styles.actions}>
+            <p className={styles.priceBlock}>
+              <span className={styles.price}>Rs. 2,950</span>
+              <span className={styles.priceNote}>
+                Cash on Delivery · Island-wide Delivery
+              </span>
+            </p>
+            <div className={styles.buttonRow}>
+              <a href="#shop" className={styles.primaryButton}>
+                Shop Jackets
+                <span aria-hidden>→</span>
+              </a>
+              <a href="/design-your-jacket" className={styles.secondaryButton}>
+                Design Your Own
+              </a>
+            </div>
+            <a href={whatsappHref} className={styles.whatsappLink}>
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z" />
+              </svg>
+              Order the {jacket.colour} on WhatsApp
             </a>
           </div>
-          <div className="flex items-center gap-2.5" id="colours">
-            {slides.map((item, itemIndex) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Show ${item.colour} jacket`}
-                aria-pressed={itemIndex === index}
-                onClick={() => go(itemIndex)}
-                className={`h-8 w-8 rounded-full border-2 p-1 transition ${itemIndex === index ? "scale-110 border-[#c6a15b]" : "border-white/25 hover:border-white/60"}`}
-              >
-                <span className="block h-full w-full rounded-full" style={{ background: item.dot }} />
-              </button>
-            ))}
-          </div>
         </div>
-      </div>
 
-      <div id="delivery" className="relative z-20 border-t border-white/10 bg-black/40 backdrop-blur">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-2 px-5 py-3 text-center text-xs font-semibold text-white/85 sm:px-8 sm:text-sm">
+        <div id="delivery" className={styles.deliveryStrip}>
           <p>Cash on Delivery</p>
           <p>Delivery Rs. 400</p>
           <p>In 3 days</p>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
