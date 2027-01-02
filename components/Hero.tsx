@@ -262,19 +262,21 @@ export default function Hero() {
             </div>
 
             <div className={styles.stageMeta}>
-              <p className={styles.productIndex} aria-hidden>
-                {pad(index + 1)} <span>/ {pad(jackets.length)}</span>
-              </p>
-              <div>
+              <div className={styles.metaTop}>
                 <p className={styles.productName}>{jacket.colour}</p>
+                <p className={styles.productIndex} aria-hidden>
+                  {pad(index + 1)} <span>/ {pad(jackets.length)}</span>
+                </p>
+              </div>
+              <div className={styles.metaBottom}>
                 <p className={styles.productKind}>
                   <span className={styles.kindLabel}>Premium Rider Jacket</span>
                   <span className={styles.mobilePrice}>Rs. 2,950</span>
                 </p>
+                <a className={styles.viewJacket} href={`/product/${jacket.slug}`}>
+                  View jacket <span aria-hidden>→</span>
+                </a>
               </div>
-              <a className={styles.viewJacket} href={`/product/${jacket.slug}`}>
-                View jacket <span aria-hidden>→</span>
-              </a>
             </div>
 
             <div
@@ -362,7 +364,7 @@ export default function Hero() {
               <svg viewBox="0 0 24 24" aria-hidden>
                 <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z" />
               </svg>
-              Order the {jacket.colour} on WhatsApp
+              Order on WhatsApp
             </a>
           </div>
         </div>

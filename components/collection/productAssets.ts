@@ -8,14 +8,14 @@ export type ProductView = {
 };
 
 /**
- * Verified frontend-only asset mapping (Phase 02).
+ * Verified frontend-only asset mapping (Phase 02, kept in revision).
  *
  * Every path below was checked against public/images/products/ in the
  * repository and confirmed to be a transparent cutout of that exact
  * product. Slugs not listed here fall back to the card's own image, so
  * no view is ever fabricated for a product we have no photo of.
- * The pink/black interior photo is an opaque JPG, so it is omitted
- * rather than shown as a white rectangle inside the dark showroom.
+ * The pink/black interior photo is an opaque JPG, so it is omitted;
+ * only transparent cutouts are mapped here.
  */
 const VIEW_ASSETS: Record<string, Partial<Record<ProductView["id"], string>>> = {
   "olive-green-premium-rider-jacket": {
