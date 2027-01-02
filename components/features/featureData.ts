@@ -73,6 +73,18 @@ export const FEATURES: Feature[] = [
     scale: 2.3,
     viewLabel: "Detail — Collar",
   },
+  {
+    id: "bottom-hem",
+    number: "05",
+    title: "Bottom Hem",
+    body: "See the stitching along the lower edge of the jacket.",
+    image: "/images/products/olive-green-jacket/front-cutout.webp",
+    alt: "Close-up of the olive green jacket’s lower hem and stitching",
+    // At 3x, move the marker at y=93% to 55% of the crop.
+    origin: "50% 112%",
+    scale: 3,
+    viewLabel: "Detail — Bottom Hem",
+  },
 ];
 
 /**
@@ -92,5 +104,5 @@ export const HOTSPOTS: {
   { featureId: "outer-fabric", label: "Inspect the outer fabric", x: 34, y: 27 },
   { featureId: "outer-fabric", label: "Inspect the sleeve fabric", x: 85, y: 55 },
   { featureId: "practical-pockets", label: "Inspect the front pocket", x: 66, y: 72 },
-  { featureId: "collar-finishing", label: "Inspect the hem finishing", x: 50, y: 93 },
+  { featureId: "bottom-hem", label: "Inspect the hem finishing", x: 50, y: 93 },
 ];
