@@ -71,11 +71,24 @@
   flex-direction: column;
   width: 100%;
   max-width: 1680px;
+  min-width: 0;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 360px) and (max-width: 767px) {
+  .inner { padding: 0 18px; }
+}
+@media (min-width: 390px) and (max-width: 767px) {
+  .inner { padding: 0 20px; }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .inner { padding: 0 24px; }
 }
 
 .intro {
+  min-width: 0;
   padding-top: 20px;
   animation: riseIn 0.8s var(--ease) 0.15s both;
 }
@@ -131,6 +144,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  min-width: 0;
   margin-top: 4px;
   touch-action: pan-y;
 }
@@ -139,7 +154,7 @@
   position: absolute;
   top: 2%;
   left: 50%;
-  width: min(88vw, 620px);
+  width: min(100%, 620px);
   aspect-ratio: 1;
   border-radius: 50%;
   filter: blur(28px);
@@ -151,13 +166,18 @@
 
 .jacketParallax {
   position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
   transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 8px), 0);
   transition: transform 0.8s var(--ease);
 }
 
 .jacketWrap {
   position: relative;
-  width: min(92vw, 440px);
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
   aspect-ratio: 1312 / 1199;
   animation: jacketIn 0.9s var(--ease) 0.2s both;
 }
@@ -185,21 +205,36 @@
 }
 
 .stageMeta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin-top: 26px;
+  box-sizing: border-box;
   animation: riseIn 0.8s var(--ease) 0.45s both;
+}
+
+.metaTop,
+.metaBottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 16px;
+  min-width: 0;
+}
+
+.metaBottom {
+  margin-top: 6px;
+  align-items: center;
 }
 
 .productIndex {
   font-family: var(--font-archivo), Arial, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: var(--gold);
   white-space: nowrap;
+  text-align: right;
 }
 
 .productIndex span {
@@ -207,8 +242,10 @@
 }
 
 .productName {
+  min-width: 0;
   font-family: var(--font-archivo), Arial, sans-serif;
-  font-size: 17px;
+  font-size: clamp(16px, 4.6vw, 19px);
+  overflow-wrap: break-word;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -216,8 +253,8 @@
 }
 
 .productKind {
-  margin-top: 3px;
-  font-size: 11px;
+  min-width: 0;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -229,14 +266,20 @@
 }
 
 .mobilePrice {
-  color: var(--gold);
-  letter-spacing: 0.1em;
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-size: clamp(16px, 4.6vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
 }
 
 .viewJacket {
-  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 10px 2px;
-  font-size: 12px;
+  font-size: 13.5px;
+  text-align: right;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -257,16 +300,21 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px 10px;
+  gap: 8px 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin-top: 14px;
+  box-sizing: border-box;
   animation: riseIn 0.8s var(--ease) 0.55s both;
 }
 
 .arrowButton {
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: rgba(17, 19, 21, 0.55);
@@ -294,10 +342,19 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.swatches::-webkit-scrollbar {
+  display: none;
 }
 
 .swatchButton {
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -308,8 +365,8 @@
 }
 
 .swatch {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.45);
@@ -330,8 +387,12 @@
 
 .viewSwitch {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 2px;
+  max-width: 100%;
+  min-width: 0;
   margin-left: 6px;
   padding: 3px;
   border: 1px solid var(--line);
@@ -340,8 +401,8 @@
 }
 
 .viewButton {
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 13px;
   border: none;
   border-radius: 999px;
   background: transparent;
@@ -366,8 +427,12 @@
 /* ---------- Actions ---------- */
 
 .actions {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin-top: 22px;
   padding-bottom: 26px;
+  box-sizing: border-box;
   animation: riseIn 0.8s var(--ease) 0.4s both;
 }
 
@@ -377,23 +442,36 @@
 
 .buttonRow {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .buttonRow {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 
 .primaryButton,
 .secondaryButton {
   display: inline-flex;
-  flex: 1;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 52px;
   padding: 0 14px;
-  border-radius: 8px;
-  font-size: 12px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  white-space: nowrap;
   text-transform: uppercase;
   text-align: center;
   transition: transform 0.3s var(--ease), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
@@ -410,7 +488,8 @@
 }
 
 .secondaryButton {
-  border: 1px solid rgba(245, 242, 235, 0.4);
+  min-height: 50px;
+  border: 1px solid rgba(245, 242, 235, 0.55);
   background: rgba(17, 19, 21, 0.45);
   color: var(--ivory);
 }
@@ -425,8 +504,11 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 16px;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
   padding: 8px 2px;
+  box-sizing: border-box;
   font-size: 14px;
   font-weight: 600;
   color: #d8d5cc;
@@ -451,9 +533,9 @@
 .deliveryStrip {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  padding: 13px 20px;
+  padding: 13px 16px;
   border-top: 1px solid var(--line);
   background: rgba(8, 9, 9, 0.62);
   backdrop-filter: blur(10px);
@@ -507,8 +589,14 @@
     font-size: 17px;
   }
 
+  .jacketParallax {
+    width: auto;
+    max-width: none;
+  }
+
   .jacketWrap {
     width: min(56vw, 500px);
+    max-width: 500px;
     margin-left: 10vw;
   }
 
@@ -550,6 +638,49 @@
 
   .kindLabel {
     display: inline;
+  }
+
+  .productKind {
+    font-size: 11px;
+  }
+
+  .stageMeta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "index name view"
+      "index kind view";
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .metaTop,
+  .metaBottom {
+    display: contents;
+  }
+
+  .productIndex {
+    grid-area: index;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .productName {
+    grid-area: name;
+  }
+
+  .productKind {
+    grid-area: kind;
+    margin-top: 3px;
+  }
+
+  .viewJacket {
+    grid-area: view;
+    font-size: 12px;
+  }
+
+  .buttonRow {
+    flex-direction: row;
   }
 }
 
@@ -604,9 +735,47 @@
   }
 
   .stageMeta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "index name view"
+      "index kind view";
+    column-gap: 14px;
+    align-items: center;
     width: min(100%, 720px);
     margin-top: auto;
     padding-top: 18px;
+  }
+
+  .metaTop,
+  .metaBottom {
+    display: contents;
+  }
+
+  .productIndex {
+    grid-area: index;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .productName {
+    grid-area: name;
+  }
+
+  .productKind {
+    grid-area: kind;
+    margin-top: 3px;
+    font-size: 11px;
+  }
+
+  .viewJacket {
+    grid-area: view;
+    font-size: 12px;
+  }
+
+  .jacketParallax {
+    width: auto;
+    max-width: none;
   }
 
   .productName {
@@ -656,6 +825,7 @@
   }
 
   .buttonRow {
+    flex-direction: row;
     flex-wrap: wrap;
     max-width: 520px;
   }
@@ -663,8 +833,12 @@
   .primaryButton,
   .secondaryButton {
     flex: 0 1 auto;
+    width: auto;
+    min-height: 52px;
     padding: 0 28px;
+    border-radius: 8px;
     font-size: 13.5px;
+    white-space: nowrap;
   }
 
   .deliveryStrip {
@@ -762,21 +936,29 @@
   }
 }
 
-/* Small phones: keep eyebrow and product name on one line. */
+/* Small phones: shrink tracking, never force one line. */
 @media (max-width: 374px) {
   .eyebrow {
     font-size: 9.5px;
-    letter-spacing: 0.22em;
-    white-space: nowrap;
+    letter-spacing: 0.2em;
   }
 
-  .productName {
-    font-size: 15px;
-    white-space: nowrap;
+  .eyebrow::before {
+    width: 22px;
+    flex: 0 0 auto;
   }
 
-  .viewJacket {
-    font-size: 11px;
+  .headline {
+    font-size: clamp(2.5rem, 12.5vw, 4rem);
+  }
+
+  .viewButton {
+    padding: 0 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .viewSwitch {
+    margin-left: 0;
   }
 }
 
@@ -800,12 +982,14 @@
   }
 }
 
-@media (max-width: 374px) {
-  .stageMeta {
-    gap: 10px;
+@media (max-width: 359px) {
+  .metaTop,
+  .metaBottom {
+    column-gap: 10px;
   }
 
-  .productIndex {
-    font-size: 12px;
+  .deliveryStrip {
+    padding-inline: 12px;
+    font-size: 11px;
   }
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
-import CollectionGallery from "@/components/collection/CollectionGallery";
+import HomeCollection from "@/components/collection/HomeCollection";
 
 export type Card = {
   slug: string;
@@ -59,23 +59,25 @@ export const getCards = unstable_cache(fetchCards, ["jacket-junction-product-car
 
 export function ShopSectionSkeleton() {
   return (
-    <section id="shop" className="bg-[#080909] text-[#f5f2eb]" aria-busy="true" aria-label="Loading jackets">
-      <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.38em] text-[#d4af68]">The Collection</p>
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-[family-name:var(--font-archivo)] text-5xl font-black uppercase leading-[0.96] sm:text-7xl">
-            Find Your<br /><span className="text-[#d4af68]">Ride.</span>
-          </h2>
-          <p className="max-w-sm text-[#a5a7aa]">Explore our signature rider jackets and find the colour that suits your ride.</p>
-        </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+    <section id="shop" className="bg-[#f8f7f4] text-[#151515]" aria-busy="true" aria-label="Loading jackets">
+      <div className="mx-auto w-full min-w-0 max-w-[1320px] px-4 py-14 box-border min-[360px]:px-[18px] min-[390px]:px-5 min-[480px]:px-6 sm:py-20 md:px-8 lg:px-10 lg:py-24">
+        <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#80622d]">Jacket Junction Collection</p>
+        <h2 className="mt-3 font-[family-name:var(--font-archivo)] text-[clamp(30px,8.6vw,38px)] font-extrabold leading-[1.05] md:text-[clamp(48px,5.2vw,68px)]">
+          Choose Your Colour.
+        </h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-[#656565]">
+          One signature jacket.
+          <br />
+          Find the colour that suits your ride.
+        </p>
+        <div className="mt-10 grid grid-cols-1 gap-9 min-[360px]:grid-cols-2 min-[360px]:gap-x-4 md:mt-14 md:grid-cols-3 md:gap-x-6" aria-hidden="true">
           {[0, 1, 2].map((index) => (
-            <div key={index} className="animate-pulse overflow-hidden rounded-md border border-white/10 bg-[#191b1d]" style={{ animationDelay: `${index * 150}ms` }}>
-              <div className="aspect-[4/5] bg-[radial-gradient(58%_44%_at_50%_30%,rgba(255,229,183,0.14),transparent_70%)] bg-[#101112]" />
-              <div className="space-y-3 border-t border-white/10 p-5">
-                <div className="h-3 w-1/3 rounded bg-white/10" />
-                <div className="h-6 w-3/4 rounded bg-white/10" />
-                <div className="h-8 w-1/2 rounded bg-white/10" />
+            <div key={index} className="min-w-0 animate-pulse" style={{ animationDelay: `${index * 120}ms` }}>
+              <div className="aspect-[4/5] rounded-md bg-[#efeeea]" />
+              <div className="space-y-3 pt-5">
+                <div className="h-3 w-1/3 rounded bg-[#e3e1dc]" />
+                <div className="h-5 w-3/4 rounded bg-[#e3e1dc]" />
+                <div className="h-6 w-1/2 rounded bg-[#e3e1dc]" />
               </div>
             </div>
           ))}
@@ -113,5 +115,5 @@ export function ProductCards({ cards, dense = false }: { cards: Card[]; dense?: 
 
 export default async function ShopSection() {
   const cards = (await getCards()).slice(0, 3);
-  return <CollectionGallery cards={cards} />;
+  return <HomeCollection cards={cards} />;
 }
