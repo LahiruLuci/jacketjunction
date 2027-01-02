@@ -270,9 +270,20 @@ export default function ProductInspection() {
               ×
             </button>
           </div>
-          <div className={styles.viewerImageBox}>
+          <div
+            className={styles.viewerImageBox}
+            style={active?.id === "bottom-hem" ? {
+              overflow: "hidden",
+              width: "min(100%, calc((100dvh - 150px) * 1312 / 1199))",
+              marginInline: "auto",
+            } : undefined}
+          >
             <Image
               src={viewerImage.src}
+              style={active?.id === "bottom-hem" ? {
+                transform: `scale(${active.scale})`,
+                transformOrigin: active.origin,
+              } : undefined}
               alt={viewerImage.alt}
               fill
               sizes="92vw"
