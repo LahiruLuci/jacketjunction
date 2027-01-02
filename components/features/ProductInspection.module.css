@@ -1,0 +1,570 @@
+/* Phase 03 — product inspection. Scoped styles, dark editorial. */
+
+.section {
+  width: 100%;
+  background:
+    radial-gradient(1100px 520px at 28% 18%, rgba(212, 175, 104, 0.09), transparent 62%),
+    linear-gradient(180deg, #101214 0%, #0d0f10 34%, #0d0f10 100%);
+  color: #f5f2eb;
+  box-sizing: border-box;
+}
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 72px 20px 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "stage"
+    "details";
+  gap: 28px;
+}
+
+.header {
+  grid-area: header;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #d4af68;
+}
+
+.heading {
+  margin: 14px 0 0;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(34px, 9vw, 42px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.support {
+  margin: 16px 0 0;
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #b2b3b4;
+}
+
+/* ---------- Stage ---------- */
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #1b1e20 0%, #151719 78%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 52px 18px 56px;
+  box-sizing: border-box;
+}
+
+.stageGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    62% 52% at 50% 38%,
+    rgba(255, 229, 183, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.viewLabel {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  margin: 0;
+  max-width: calc(100% - 96px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ab8a50;
+}
+
+.expandButton {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(13, 15, 16, 0.55);
+  color: #f5f2eb;
+  cursor: pointer;
+}
+
+.expandButton:hover {
+  border-color: #d4af68;
+  color: #d4af68;
+}
+
+/* Aspect matches the front photo (1312 × 1199) so hotspot
+   percentages stay on the same physical feature at any width. */
+.imageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1312 / 1199;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layerHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo {
+  object-fit: contain;
+  filter: drop-shadow(0 26px 28px rgba(0, 0, 0, 0.5));
+}
+
+.stageShadow {
+  margin: 6px auto 0;
+  width: 62%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.65), transparent 70%);
+}
+
+.backButton {
+  position: absolute;
+  left: 16px;
+  bottom: 10px;
+  z-index: 3;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(212, 175, 104, 0.55);
+  border-radius: 999px;
+  background: rgba(13, 15, 16, 0.72);
+  color: #f5f2eb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  border-color: #d4af68;
+  color: #d4af68;
+}
+
+/* ---------- Hotspots ---------- */
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspotRing {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(212, 175, 104, 0.9);
+  background: rgba(13, 15, 16, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background 300ms;
+}
+
+.hotspotDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #d4af68;
+}
+
+.hotspot:hover .hotspotRing,
+.hotspot:focus-visible .hotspotRing,
+.hotspotActive .hotspotRing {
+  transform: scale(1.22);
+  background: rgba(212, 175, 104, 0.22);
+}
+
+.hotspotLabel {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(13, 15, 16, 0.88);
+  border: 1px solid rgba(212, 175, 104, 0.45);
+  color: #f5f2eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms, transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hotspot:hover .hotspotLabel,
+.hotspot:focus-visible .hotspotLabel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Feature list ---------- */
+
+.details {
+  grid-area: details;
+  min-width: 0;
+}
+
+.featureList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.featureItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.featureItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #d4af68;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featureActive::before,
+.featureHovered::before {
+  transform: scaleY(1);
+}
+
+.featureButton {
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px 14px 18px;
+  border: 0;
+  background: transparent;
+  color: #f5f2eb;
+  text-align: left;
+  cursor: pointer;
+}
+
+.featureNumber {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #93979a;
+  transition: color 300ms;
+}
+
+.featureActive .featureNumber,
+.featureHovered .featureNumber {
+  color: #d4af68;
+}
+
+.featureTitle {
+  min-width: 0;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.featureChevron {
+  justify-self: end;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #93979a;
+}
+
+.featureActive .featureChevron {
+  color: #d4af68;
+}
+
+.featurePanel {
+  padding: 0 18px 22px 70px;
+  animation: panelIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.featureBody {
+  margin: 0;
+  max-width: 440px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #b2b3b4;
+}
+
+/* Small detail image inside the expanded row on mobile, so the
+   customer never has to scroll back up to the stage. */
+.panelThumb {
+  position: relative;
+  display: block;
+  width: 112px;
+  aspect-ratio: 1312 / 1199;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1b1e20;
+}
+
+.cta {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 15px 26px;
+  border-radius: 10px;
+  background: #d4af68;
+  color: #141310;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 300ms;
+}
+
+.cta:hover {
+  background: #f5f2eb;
+}
+
+/* ---------- Enlarged viewer ---------- */
+
+.viewer {
+  border: 0;
+  padding: 0;
+  width: min(94vw, 880px);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-bottom));
+  background: #101214;
+  color: #f5f2eb;
+  border-radius: 16px;
+}
+
+.viewer::backdrop {
+  background: rgba(5, 6, 7, 0.86);
+}
+
+.viewerInner {
+  padding: 14px 16px 18px;
+  box-sizing: border-box;
+}
+
+.viewerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.viewerTitle {
+  margin: 0;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.viewerClose {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f2eb;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewerImageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1312 / 1199;
+  max-height: calc(100dvh - 150px);
+  margin-top: 10px;
+}
+
+/* ---------- Focus ---------- */
+
+.section button:focus-visible,
+.section a:focus-visible {
+  outline: 2px solid #d4af68;
+  outline-offset: 3px;
+}
+
+/* ---------- Entrance (armed only when JS + below fold) ---------- */
+
+.armed .header,
+.armed .stage,
+.armed .details {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.revealed .header,
+.revealed .stage,
+.revealed .details {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealed .stage {
+  transition-delay: 80ms;
+}
+
+.revealed .details {
+  transition-delay: 160ms;
+}
+
+/* ---------- Tablet / desktop ---------- */
+
+@media (min-width: 768px) {
+  .container {
+    padding: 88px 32px 96px;
+  }
+  .heading {
+    font-size: clamp(44px, 5vw, 64px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+    grid-template-areas:
+      "stage header"
+      "stage details";
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    row-gap: 8px;
+    align-items: start;
+    padding: 104px 48px 112px;
+  }
+  .stage {
+    margin: 0;
+    padding: 56px 28px 60px;
+  }
+  .header {
+    padding-top: 12px;
+  }
+  .details {
+    align-self: start;
+  }
+  .featureButton {
+    min-height: 64px;
+  }
+  .featureTitle {
+    font-size: 21px;
+  }
+  .panelThumb {
+    display: none;
+  }
+  .cta {
+    width: auto;
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 374px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .stage {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .featurePanel {
+    padding-left: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .hotspotRing,
+  .hotspotLabel,
+  .featureItem::before,
+  .featurePanel,
+  .revealed .header,
+  .revealed .stage,
+  .revealed .details {
+    transition: none;
+    animation: none;
+  }
+  .armed .header,
+  .armed .stage,
+  .armed .details {
+    opacity: 1;
+    transform: none;
+  }
+}
