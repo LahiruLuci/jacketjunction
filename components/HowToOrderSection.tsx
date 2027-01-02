@@ -6,7 +6,7 @@ const steps = [
   { title: "Choose colour + size", body: "Three colours — Olive, Red + Grey, Blue + Black. Five sizes, S to XXL. One price for every jacket: Rs. 2,950.", tag: "3 colours · S–XXL · Rs. 2,950" },
   { title: "Order your way", body: "Checkout on this website, or send one WhatsApp message to 077 552 7349 with your colour, size, name and address.", tag: "Website or WhatsApp" },
   { title: "We confirm + deliver", body: "We confirm your order first, then your jacket travels to you — anywhere in Sri Lanka, in 3 days, for Rs. 400.", tag: "Island-wide · 3 days · Rs. 400" },
-  { title: "Pay cash at your door", body: "Nothing to pay in advance. When your jacket is in your hands, pay Rs. 3,350 in cash. That is the whole order.", tag: "Cash on Delivery · Rs. 3,350 total" },
+  { title: "Pay cash at your door", body: "No advance payment required. Pay Rs. 3,350 in cash when your order arrives at your doorstep. That is the whole order.", tag: "Cash on Delivery · Rs. 3,350 total" },
 ];
 
 function Scene({ active, progress }: { active: number; progress: number }) {
@@ -97,7 +97,7 @@ export default function HowToOrderSection() {
           <div className="relative grid min-w-0 items-center gap-1 lg:grid-cols-2 lg:gap-10 lg:gap-10">
             <div className="order-2 min-w-0 lg:order-1">
               <p className="text-xs font-black uppercase tracking-[0.35em] text-[#9a7b3f]">How to order</p>
-              <h2 className="mt-2 font-[family-name:var(--font-archivo)] text-[28px] font-black leading-none sm:text-5xl lg:text-6xl">Four steps. <span className="text-[#9a7b3f]">Zero risk.</span></h2>
+              <h2 className="mt-2 font-[family-name:var(--font-archivo)] text-[28px] font-black leading-none sm:text-5xl lg:text-6xl">Four <span className="text-[#9a7b3f]">Simple Steps.</span></h2>
               <div className="relative mt-4 min-h-[150px] sm:mt-5 sm:min-h-[180px]">
                 {steps.map((step, index) => (
                   <article key={step.title} aria-hidden={index !== active} className={`absolute inset-0 transition-all duration-500 ${index === active ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-3 opacity-0"}`}>
