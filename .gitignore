@@ -45,3 +45,6 @@ next-env.d.ts
 # Phase 01 showroom backgrounds: generated from assets/showroom/*.b64
 # by scripts/decode-showroom-images.mjs (predev/prebuild)
 /public/images/showroom/*.webp
+
+# Phase 04 parcel illustration: generated from assets/order/*.b64
+/public/images/order/*.webp
